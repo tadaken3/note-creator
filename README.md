@@ -16,7 +16,8 @@ Claude は次の順に進めます。
 2. 構成案とタイトル案（3つまで）を出す
 3. 合意したら `article.md` に本文を書く
 4. 検査を流して直す
-5. 本人が note のエディタへ貼って公開する
+5. 「緊張と弛緩」で面白さを判定し、`review.md` にレポートを書く
+6. 本人が note のエディタへ貼って公開する
 
 ## 中身
 
@@ -27,6 +28,7 @@ Claude は次の順に進めます。
 | `.claude/skills/note-writer/references/story.md` | 書く前の筋書き、記事の種類ごとの骨格（連載、リリース、作ってみた、書評、お知らせ、エッセイ） |
 | `.claude/skills/note-writer/references/ai-smell.md` | AI が書いた文に見える語・文・見出し・構成と、その直し方 |
 | `.claude/skills/note-writer/references/note.md` | note の書式、分量、ハッシュタグ、公開の手順 |
+| `.claude/skills/note-writer/references/review.md` | 読み物として面白いかの判定（緊張と弛緩）。S〜D の評価とレポートの形 |
 | `.claude/skills/note-writer/scripts/` | 記事を測る検査スクリプト5本 |
 | `articles/_template/` | 記事のひな形（`brief.md` と `article.md`） |
 | `docs/voice-sources.md` | 文体の資料にした記事の一覧 |
@@ -62,6 +64,12 @@ python3 scripts/fetch-note.py ken_t_code
 | `check-story.py` | 同じ形の見出し、数字の詰め込み、見出しの読点（警告だけ） |
 
 基準は、Ken.T が手で書いたと思われる記事で試して決めました。口ぐせに当たって直したくない語は、`check-phrases.py` の `--allow` で外せます。
+
+## 面白さの判定
+
+検査スクリプトが見るのは書式と文の形です。読み物として面白いかどうかは、Claude が原稿を読んで「緊張と弛緩」の3つの軸（緊張、弛緩、偏愛）で判定し、S〜D の評価を付けます。「この記事を判定して」と頼むと、記事のフォルダに `review.md` ができます。
+
+考え方は、柳川慶太さんが公開している「note記事添削Gem」をもとにしています。
 
 ## 文体の資料を育てる
 
