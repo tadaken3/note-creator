@@ -1,0 +1,16 @@
+note-creator
+
+This repository includes material derived from minorun-blog-skill
+(https://github.com/minorun365/minorun-blog-skill)
+Copyright 2026 Minoru Onda
+Licensed under the Apache License, Version 2.0.
+
+Derived files (the attribution and the changes are noted in each file):
+  .claude/skills/note-writer/SKILL.md
+  .claude/skills/note-writer/references/ai-smell.md
+  .claude/skills/note-writer/references/story.md
+  .claude/skills/note-writer/references/voice.md
+  .claude/skills/note-writer/scripts/check-phrases.py
+  .claude/skills/note-writer/scripts/check-density.py
+  .claude/skills/note-writer/scripts/check-commas.py   (unchanged)
+  .claude/skills/note-writer/scripts/check-story.py    (unchanged)
