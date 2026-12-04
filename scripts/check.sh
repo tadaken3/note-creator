@@ -12,4 +12,5 @@ for c in check-note check-phrases check-density check-commas; do
 done
 echo "== check-story（警告だけ）"
 python3 "$s/check-story.py" "$f"
+echo "== 面白さの判定（緊張と弛緩）は Claude に「この記事を判定して」と頼む"
 exit $rc
