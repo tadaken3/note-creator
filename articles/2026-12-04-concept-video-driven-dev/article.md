@@ -1,5 +1,5 @@
 ---
-title: 作る前に1分の動画を作る「コンセプト動画駆動開発」をやってみた
+title: サウナ経営シム「THE SAUNA」を、コンセプト動画から作り始めた話
 hashtags: [個人開発, アプリ, ゲーム開発, AIとやってみた, ClaudeCode]
 eyecatch: img/eyecatch.jpg
 price: 0
