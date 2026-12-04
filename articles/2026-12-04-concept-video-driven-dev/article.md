@@ -1,7 +1,7 @@
 ---
 title: サウナ経営シム「THE SAUNA」を、コンセプト動画から作り始めた話
 hashtags: [個人開発, サウナ, ゲーム開発, AIとやってみた, ClaudeCode]
-eyecatch: img/eyecatch.jpg
+eyecatch: img/eyecatch.png
 price: 0
 status: draft
 url: 
