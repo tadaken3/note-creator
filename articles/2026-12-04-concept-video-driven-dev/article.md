@@ -102,7 +102,9 @@ Claude Codeの試算によると、このままでは建設費が貯まるまで
 
 仕様書を書く前に、まず1分のコンセプト動画を作ってみてはどうでしょうか。
 
-「THE SAUNA」はベータ版を公開しています。スライドの最後にTestFlightのQRコードを載せているので、よかったら遊んでみてください！
+「THE SAUNA」はTestFlightでベータ版を公開しています。よかったら遊んでみてください！
+
+https://testflight.apple.com/join/FZSTb8nq
 
 ## noteでフォローしてくれると嬉しいです
 
