@@ -1,5 +1,5 @@
 ---
-title: MacなしでiOSアプリを開発する方法
+title: iPhoneとChromebookだけでiOSアプリを開発している話
 hashtags: [個人開発, アプリ, iOSアプリ開発, ClaudeCode, AIとやってみた]
 eyecatch: img/eyecatch.png
 price: 0
