@@ -20,6 +20,8 @@ https://speakerdeck.com/kent_code3/mac-ios
 
 Macなしで回すようになったのは、Claude Codeなどを使ってどこでも開発できるようにしたかったからです。
 
+例えば、サウナの帰りにiPhoneでmuseに依頼すると、家に着く頃にはTestFlightにビルドが届いています。
+
 いまは「Your Time」と「旬で選ぶ買い物メモ」の機能追加を、この流れで出しています。開発中のサウナ経営シミュレーションゲーム「THE SAUNA」は、**最初からiPhoneとChromebookだけ**で作っています。
 
 ## 分析から配信までの6つの工程
@@ -34,15 +36,17 @@ Macなしで回すようになったのは、Claude Codeなどを使ってどこ
 
 ## 数字を読んでやることをIssueに書く
 
-最初の工程は分析です。ここではmuseを使っています。museとは、Metaが出しているスタンドアローン型のAIエージェントのことです。
+最初の工程は分析で、museを使っています。museとは、Metaが出しているスタンドアローン型のAIエージェントのことです。
 
-museがRevenueCatとApp Store Connectにアクセスできるようにしてあるので、データを取ってきて分析してくれます。RevenueCatは、アプリ内課金を管理するサービスです。
+RevenueCatとApp Store Connectにアクセスできるようにしてあるので、museがデータを取ってきて分析してくれます。見つけた課題と打ち手をGitHubのIssueに書くのもmuseで、ボクはmuseに依頼するだけです。
 
-分析で見つけた課題と打ち手は、GitHubのIssueに書きます。この**IssueがそのままClaude Codeへの指示書**になります。
+この**IssueがそのままClaude Codeへの指示書**になります。
+
+例えば、旬で選ぶ買い物メモはApp Storeのレビューが2件しかありませんでした。レビュー依頼が出るきっかけが「買い物メモを3回削除したとき」しかなかったので、「アプリの価値を感じた直後にも依頼する」というIssueになりました。
 
 ## Issueを渡すとiPhoneにビルドが届く
 
-Issueを渡すと、Claude Codeがそれを読んでクラウドの上で実装してくれます。
+Issueを渡すと、Claude Codeがそれを読んでクラウドの上で実装してくれます。先ほどのレビュー依頼のIssueは、museが起票してから約30分後には実装がマージされていました。これすごくないですか？
 
 ビルドと署名は、Xcode CloudかGitHub ActionsのMacランナーの担当です。Macランナーとは、GitHubが用意しているクラウド上のMacのことです。
 
@@ -57,7 +61,7 @@ Macでやっていた仕事を、いま誰が担っているかを表にしま�
 | 実機に入れて試す | TestFlightとiPhone |
 | 審査に出して配信する | App Store Connect |
 
-ボクの仕事は、何を作るかの判断と、iPhoneでの確認になりました。
+最近は、App Storeに載せる更新内容の入力と審査への提出も、GitHub Actionsから実行できるようにしました。ボクの仕事は、何を作るかの判断とiPhoneでの確認になっています。
 
 ## Xcode Cloudは最初だけMacが必要
 
@@ -67,7 +71,7 @@ Your Timeと旬で選ぶ買い物メモは、もともとXcode Cloudでワーク
 
 一方で、**GitHub ActionsのMacランナーを使えば、完全にMacなしで開発できます。**署名に使う証明書はApp Store Connectで取得して、GitHubのSecretsに入れています。
 
-THE SAUNAはこのやり方です。一度もMacを使わずにTestFlightでベータ版を配るところまで来ました。
+THE SAUNAはこのやり方です。設定はChromebookでClaude Codeに聞きながら進めて、一度もMacを使わずにTestFlightでベータ版を配るところまで来ました。
 
 ![開発中の「THE SAUNA」。ビルドはGitHub ActionsのMacランナーで行っている](img/fig-sauna.jpg)
 
