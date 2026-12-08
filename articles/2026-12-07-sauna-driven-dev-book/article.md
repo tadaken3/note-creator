@@ -3,8 +3,8 @@ title: 技術書典22に向けて「サウナ駆動開発」という本を書�
 hashtags: [技術書典, サウナ, 個人開発, サウナ駆動開発]
 eyecatch: img/eyecatch.png
 price: 0
-status: draft
-url: 
+status: published
+url: https://note.com/ken_t_code/n/n92fbf19f434d
 ---
 
 こんにちは。
