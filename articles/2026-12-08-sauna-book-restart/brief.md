@@ -29,6 +29,7 @@
 
 - みのるんさんの本の正式な題名は『人間品質で作る 商業書籍AI爆速出版術 〜「みのるん式 Claude Code仕事術」制作秘話〜』（サークル: みのるん出版）。技術書典21で頒布。 https://techbookfest.org/product/d6bW7e9up1S19ia70SEDge
   - 依頼の「人間変質で作る、商業出版の技術同人誌」は、この本の音声入力の聞き違い。本人が技術書典のページのURL（https://techbookfest.org/product/d6bW7e9up1S19ia70SEDge?productVariantID=ch43K248rsdPB9ELb48Wu9）を送ってくれて確定（2026-12-08）。
+- 本人が送ってくれた関連ページ: https://tbf21.minoruonda.com （2026-12-08）。こちらの環境からは名前解決できず、中身はまだ読めていない。何のページかを本人に確認する。
 - 商業版は『[みのるん式]ビジネスパーソンのためのClaude Code仕事術』（技術評論社、2026年9月）。 https://gihyo.jp/book/2026/978-4-297-15939-9
 - みのるんさん（御田稔さん）は、このリポジトリの note-writer スキルのもとになった minorun-blog-skill の作者でもある。
 
