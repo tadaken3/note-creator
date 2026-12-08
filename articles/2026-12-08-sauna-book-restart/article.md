@@ -3,8 +3,8 @@ title: 止まっていた「サウナ駆動開発」の執筆が、みのるん�
 hashtags: [技術書典, 個人開発, ClaudeCode, サウナ駆動開発]
 eyecatch: img/eyecatch.png
 price: 0
-status: draft
-url: 
+status: published
+url: https://note.com/ken_t_code/n/n83a88d13e07c
 ---
 
 こんにちは。
