@@ -31,6 +31,7 @@
   - Muse：Meta が2026年9月8日に出した個人向けの AI エージェント。質問に答えるだけでなく、複数の手順の作業を代わりに進める。iOS、Android、muse.ai で使える。（about.fb.com、TechCrunch）
   - Dots：OpenAI が2026年9月29日の DevDay で発表した、ChatGPT の中で会話の合間も動き続けるエージェント。12月2日に ChatGPT Plus へ広がった。ChatGPT、Slack、Teams から話しかけられる。（TechCrunch、Bloomberg）
 
+- 2026-12-11 本人からの画面写真：Linear アプリの THE SAUNA プロジェクト（Issues タブ。Todo 2件、Backlog 2件、Done 4件が見える）。ステータスバーと下のメニューを切って img/fig-linear.jpg にした。
 - 2026-12-11 本人の話（7）：Drive に下書きを置く投稿はない。図の下の一文は「決めたことと直した理由は、同じイシューのコメントに残す」のままでよい。
 - 2026-12-11 本人の話（6）：TAD-36 の Threads 投稿 https://www.threads.com/@ken.t.code/post/DgycRj9j6S5
 - 2026-12-11 本人の話（5）：TAD-36 の作成中、本人は別のことをしていた。AIにお任せ。
