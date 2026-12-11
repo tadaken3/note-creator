@@ -36,6 +36,12 @@
 - 2026-12-11 本人の話（5）：TAD-36 の作成中、本人は別のことをしていた。AIにお任せ。
 - 2026-12-11 本人の話（4）：3人の名前（の由来）は出さなくていい。
 
+- 調べた事実（2026-12-11 Web検索、Linear 公式）
+  - Linear は自らを「プロダクトの計画と開発のための専用ツール（a purpose-built tool for planning and building products）」と説明している。https://linear.app/llms.txt
+  - Triage は、連携やチーム外から入ってきたイシューを、通常の流れに入れる前に確認・整理・優先づけする共有の受け皿。受け入れ、見送り、統合、スヌーズができる。https://linear.app/docs/triage 、https://linear.app/docs/triage-manage-unplanned-work
+  - サイクルは期間を区切った作業のまとまり（スプリント）。次のサイクルは自動で用意される。https://linear.app/features/progress
+  - Triage Intelligence（AIが担当やラベルを提案する機能）は Business と Enterprise プランのみ。本文では触れていない。
+
 ### Linear の記録（2026-12-11 に読んだ。時刻は日本時間に直した）
 
 - チームは Tadaken3、プロジェクトは THE SAUNA。ステータスは Triage → Todo → Done。SNS投稿のイシューには「Threads」ラベル。
