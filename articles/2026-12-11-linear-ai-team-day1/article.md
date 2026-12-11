@@ -1,10 +1,10 @@
 ---
 title: 個人開発のAIチームを、Linearで回してみた初日
-hashtags: [個人開発, AIエージェント, Linear, AIとやってみた]
+hashtags: [個人開発, エージェント, LINEAR]
 eyecatch: img/eyecatch.png
 price: 0
-status: draft
-url: 
+status: published
+url: https://note.com/ken_t_code/n/ne502dc17a557
 ---
 
 こんにちは。
