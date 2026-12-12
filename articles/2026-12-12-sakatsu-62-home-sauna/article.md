@@ -3,7 +3,7 @@ title: サ活62件を見返して書いた、いまのボクの1セットの入�
 hashtags: [サウナ, サ活, サウナ駆動開発, 個人開発]
 eyecatch: img/eyecatch.png
 price: 0
-status: draft
+status: review
 url: 
 ---
 
