@@ -84,9 +84,9 @@ THE SAUNAは場所を選んで店を回し、年に1回の審査を受けるゲ�
 
 目標を進めると、スタッフや宣伝などの機能が1つずつ開いていきます。
 
-THE SAUNAはいまTestFlightでベータ版を配信しています。よかったら遊んでみてください！
+THE SAUNAは公式サイトから遊べます。よかったら遊んでみてください！
 
-https://testflight.apple.com/join/FZSTb8nq
+https://the-sauna.app/
 
 5年後にどんな店になったかを教えていただけると嬉しいです。
 
