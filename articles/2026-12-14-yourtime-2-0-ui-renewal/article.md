@@ -3,7 +3,7 @@ title: Claude CodeのモックでiOSアプリのUIを作り直した話
 hashtags: [個人開発, アプリ, iOSアプリ開発, ClaudeCode, デザイン]
 eyecatch: img/eyecatch.png
 price: 0
-status: draft
+status: review
 url: 
 ---
 
