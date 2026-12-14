@@ -1,5 +1,5 @@
 ---
-title: noteを10日連続で書いたので、Museに数字を分析させてみた
+title: noteを10日連続で書いたら、読まれるタイトルの形が数字で見えた話
 hashtags: [個人開発, note, Muse, AIとやってみた]
 eyecatch: img/eyecatch.png
 price: 0
