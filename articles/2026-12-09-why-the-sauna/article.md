@@ -3,8 +3,8 @@ title: ゲームの会社の経理だったボクが、サウナ経営ゲーム�
 hashtags: [個人開発, アプリ, サウナ, ゲーム開発]
 eyecatch: img/eyecatch.png
 price: 0
-status: draft
-url: 
+status: published
+url: https://note.com/ken_t_code/n/nc1a0a74b258c
 ---
 
 こんにちは。
