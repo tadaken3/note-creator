@@ -27,7 +27,9 @@
 PV（本人より「質が上がったのは PV1 と PV3 の YouTube を見れば分かる」）
 - PV1（第1弾）：https://youtu.be/Tyew4xkoWfE （2026-12-10 の AIテストプレイの記事の brief.md で「第1弾」）
 - PV2（第2弾「経営は、悩ましい」）：https://youtu.be/iKZfSkKVrjQ
-- PV3 の候補：https://youtu.be/ar2UGUuj09M （Linear TAD-81/82 の「THE SAUNA PV、35秒、横型」。X と Threads への投稿案に付いている）。PV3 か未確認。
+- PV3：https://youtu.be/ar2UGUuj09M と見ている（Linear TAD-81/82 の「THE SAUNA PV、35秒、横型」）。本人がアップロードした THE_SAUNA_PV3.mp4 は1280×720、36秒で、長さと向きが合う。URL は念のため本人に確かめる。
+- PV3 の中身（Claude が1秒ずつコマで確認）：青い方眼の設計図からサウナ室ができる →「サウナ、つくろう。」→「指で置いて、建てる。」→「お客さん、ひとりめ。」→「サウナは、何℃にする？」（90℃→98℃）→「水風呂は、何℃？」（16℃→9℃）→「ととのった〜！」→「ととのった人が、★をつける。」→「かせいで、広げる。」→「都心でも、街なかでも、山あいでも。」→「めざせ、ムシュラン3ハット。」→ タイトル「THE SAUNA サウナ経営シミュレーション 12月23日 App Store配信 予約受付中」。
+- PV3 のコマは img/src/pv3-*.jpg に置いた。
 - Claude の環境からは YouTube を開けないので、動画の中身は見ていない。
 - App Store：https://apps.apple.com/jp/app/id6840727844 。12/23配信、予約受付中（TAD-81/82 の投稿文）。
 
