@@ -1,5 +1,5 @@
 ---
-title: 動画の質を上げたら、次に足りなかったのは「何を届けたいか」だった話
+title: 動画の質は上がったが、次に足りなかったのは「何を届けたいか」だった話【Claude Code】
 hashtags: [個人開発, ゲーム開発, ClaudeCode, ChatGPT, ショート動画]
 eyecatch: img/eyecatch.png
 price: 0
