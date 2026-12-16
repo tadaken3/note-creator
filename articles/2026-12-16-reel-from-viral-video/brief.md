@@ -24,6 +24,13 @@
   5. それを当てはめて、Instagramの入館料500円編を作った。動画そのものはClaude Codeで作った。
 - 他の人（メモアプリと動画の作者）なので、本文では名前を出さずにぼかす。有料 note の中身は書かない。
 
+PV（本人より「質が上がったのは PV1 と PV3 の YouTube を見れば分かる」）
+- PV1（第1弾）：https://youtu.be/Tyew4xkoWfE （2026-12-10 の AIテストプレイの記事の brief.md で「第1弾」）
+- PV2（第2弾「経営は、悩ましい」）：https://youtu.be/iKZfSkKVrjQ
+- PV3 の候補：https://youtu.be/ar2UGUuj09M （Linear TAD-81/82 の「THE SAUNA PV、35秒、横型」。X と Threads への投稿案に付いている）。PV3 か未確認。
+- Claude の環境からは YouTube を開けないので、動画の中身は見ていない。
+- App Store：https://apps.apple.com/jp/app/id6840727844 。12/23配信、予約受付中（TAD-81/82 の投稿文）。
+
 ChatGPT とのやりとり（本人が送った画面写真16枚、2026-12-16 9:59。ChatGPT の「Work」。2分11秒考えた）
 - 本人が渡したもの：伸びているメモアプリの投稿の画面録画。
 - 頼み方の原文：「ここからの学びを丁寧に言語化してほしいのと、私のアプリや動画との違いを明確にしてほしい。その上でTHE SAUNAを動画でバズらせるための戦略を考えてほしい」
