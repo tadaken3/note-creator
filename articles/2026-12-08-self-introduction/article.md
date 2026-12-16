@@ -3,8 +3,8 @@ title: サウナに通いながらiOSアプリを作っている、Ken.Tです
 hashtags: [自己紹介, 個人開発, アプリ, サウナ]
 eyecatch: img/eyecatch.png
 price: 0
-status: draft
-url: https://note.com/preview/nda623a512e9e
+status: published
+url: https://note.com/ken_t_code/n/nda623a512e9e
 ---
 
 こんにちは。

@@ -1,5 +1,5 @@
 ---
-title: 止まっていた「サウナ駆動開発」の執筆が、みのるんさんの本で動き出した話
+title: AIに80ページ書かせて技術書典に出せなかった本を、もう一度書き始めた話
 hashtags: [技術書典, 個人開発, ClaudeCode, サウナ駆動開発]
 eyecatch: img/eyecatch.png
 price: 0
