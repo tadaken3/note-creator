@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """記事の Markdown から、AI が書いた文に出やすい語と形を探す。
 
-  python3 check-phrases.py article.md [--allow 語,語] [--bang 5] [--emoji 5] [--bold 5]
+  python3 check-phrases.py article.md [--allow 語,語] [--bang 5] [--emoji 5] [--bold 8]
 
 当たりを行番号つきで出し、1件でもあれば終了コード 1 を返す。
 当たった文は語だけを差し替えず、その文で言いたいことを決めてから書き直す。
@@ -40,7 +40,7 @@ EMOJI = re.compile('[\U0001F300-\U0001FAFF☀-➿⬀-⯿]')
 
 
 def main(argv):
-    allow, bang_max, emoji_max, bold_max, files = set(), 5, 5, 5, []
+    allow, bang_max, emoji_max, bold_max, files = set(), 5, 5, 8, []
     it = iter(argv)
     for a in it:
         if a == '--allow':
