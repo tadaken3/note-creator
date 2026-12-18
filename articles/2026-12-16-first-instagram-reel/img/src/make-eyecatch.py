@@ -15,7 +15,7 @@ d.text((X,205),"1,475回見られて、",font=font(58,'Black'),fill=white)
 d.text((X,280),"3秒で半分が",font=font(80,'Black'),fill=acc)
 d.text((X,385),"離れていた",font=font(58,'Black'),fill=white)
 d.line([(X,520),(600,520)],fill=(40,52,76),width=2)
-d.text((X,545),"Ken.T ｜ THE SAUNAをClaude Codeといっしょに開発中",font=font(20,'Medium'),fill=gray)
+d.text((X,545),"Ken.T ｜ THE SAUNA開発者",font=font(20,'Medium'),fill=gray)
 def phone(p,h):
     img=Image.open(p).convert('RGB'); w=int(img.width*h/img.height); r=img.resize((w,h),Image.LANCZOS)
     m=Image.new('L',(w,h),0); ImageDraw.Draw(m).rounded_rectangle([0,0,w-1,h-1],radius=22,fill=255); return r,m,w
