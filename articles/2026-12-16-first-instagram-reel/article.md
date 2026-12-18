@@ -3,8 +3,8 @@ title: 初めてのリールは1,475回見られて、3秒で半分が離れて�
 hashtags: [個人開発, ゲーム開発, ClaudeCode, Instagram, ショート動画]
 eyecatch: img/eyecatch.png
 price: 0
-status: draft
-url: 
+status: published
+url: https://note.com/ken_t_code/n/n9d06c5e2cea3
 ---
 
 こんにちは。
