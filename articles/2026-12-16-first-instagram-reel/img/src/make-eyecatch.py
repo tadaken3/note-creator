@@ -22,7 +22,7 @@ def phone(p,h):
 ph1,m1,w1=phone(D+'src/500yen-0.5.jpg',520)
 ph2,m2,w2=phone(D+'src/water9-0.5.jpg',440)
 x1,y1=W-w1-70,75; x2,y2=x1-w2+60,150
-im.paste(Image.blend(ph2,Image.new('RGB',ph2.size,bg),0.35),(x2,y2),m2)
+im.paste(Image.blend(ph2,Image.new('RGB',ph2.size,bg),0.15),(x2,y2),m2)
 glow=Image.new('RGBA',(W,H),(0,0,0,0)); ImageDraw.Draw(glow).rounded_rectangle([x1-8,y1-8,x1+w1+8,y1+528],radius=28,fill=acc+(110,))
 g=glow.filter(ImageFilter.GaussianBlur(18)); im.paste(g,(0,0),g)
 im.paste(ph1,(x1,y1),m1)
@@ -32,6 +32,10 @@ d.rounded_rectangle([x1-2,y1-2,x1+w1+1,y1+521],radius=23,outline=acc,width=3)
 bx,by,bw,bh=x1+20,y1+400,w1-40,96
 d.rounded_rectangle([bx,by,bx+bw,by+bh],radius=16,fill=(14,21,36))
 d.rounded_rectangle([bx,by,bx+bw,by+bh],radius=16,outline=acc,width=2)
-t1="3秒で残ったのは"; f1=font(20,'Bold'); d.text((bx+(bw-d.textlength(t1,font=f1))/2,by+10),t1,font=f1,fill=white)
+t1="500円編 3秒で"; f1=font(20,'Bold'); d.text((bx+(bw-d.textlength(t1,font=f1))/2,by+10),t1,font=f1,fill=white)
 t2="48%"; f2=font(48,'Black'); d.text((bx+(bw-d.textlength(t2,font=f2))/2,by+32),t2,font=f2,fill=acc)
+bx2,by2,bw2,bh2=x2+16,y2+330,w2-110,90
+d.rounded_rectangle([bx2,by2,bx2+bw2,by2+bh2],radius=14,fill=(14,21,36),outline=(120,200,255),width=2)
+t3="9℃編 3秒で"; f3=font(18,'Bold'); d.text((bx2+(bw2-d.textlength(t3,font=f3))/2,by2+8),t3,font=f3,fill=white)
+t4="35%"; f4=font(44,'Black'); d.text((bx2+(bw2-d.textlength(t4,font=f4))/2,by2+28),t4,font=f4,fill=(120,200,255))
 im.save(D+'eyecatch.png')
