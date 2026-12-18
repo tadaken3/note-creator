@@ -3,8 +3,8 @@ title: iPhoneとChromebookだけでiOSアプリを開発している話
 hashtags: [個人開発, アプリ, iOSアプリ開発, ClaudeCode, AIとやってみた]
 eyecatch: img/eyecatch.png
 price: 0
-status: draft
-url: 
+status: published
+url: https://note.com/ken_t_code/n/n302fbc2d22bc
 ---
 
 こんにちは。
