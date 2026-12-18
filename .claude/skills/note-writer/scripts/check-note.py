@@ -104,6 +104,8 @@ def main(argv):
             hits.append(f'{i}: HTML タグ。note へ貼ると文字のまま出る')
         if re.search(r'(?<!\!)\[[^\]]+\]\(https?://[^)]+\)', s):
             notes.append(f'{i}: 文中のリンク。カードにしたいなら URL だけの行にする')
+        if re.match(r'\|\s*:?-{3,}', s):
+            notes.append(f'{i}: Markdown の表。note には表が無く、貼ると記号のまま出るので、画像にして貼る')
         if not s.startswith('|'):
             plain = re.sub(r'\*\*|^[-*>] |^\d+\. |https?://\S+', '', s)
             chars += len(plain)
