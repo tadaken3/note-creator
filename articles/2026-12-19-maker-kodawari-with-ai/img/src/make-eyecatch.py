@@ -16,6 +16,6 @@ def t(xy,text,f,fill): d.text(xy,text,font=f,fill=fill,stroke_width=6,stroke_fil
 t((64,60),'AIでそれっぽく作れるいま',font(40,'Bold'),white)
 t((56,150),'大事なのは',font(128,'Black'),white)
 t((56,320),'作る人のこだわり',font(128,'Black'),acc)
-t((64,560),'Ken.T ｜ THE SAUNAをClaude Codeといっしょに開発中',font(30,'Bold'),white)
+t((64,560),'Ken.T ｜ THE SAUNA開発者',font(30,'Bold'),white)
 im.save(D+'eyecatch.png'); print(im.size)
 im.resize((290,int(290*H/W)),Image.LANCZOS).save('/tmp/claude-0/s/735588363923/scratchpad/eyecatch2-290.png')

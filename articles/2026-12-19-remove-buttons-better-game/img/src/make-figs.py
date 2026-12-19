@@ -50,6 +50,6 @@ def stroke(xy,t,f,fill):
 stroke((64,60),'THE SAUNAの開発メモから',font(34,'Bold'),white)
 stroke((56,150),'ボタンを消したら',font(132,'Black'),acc)
 stroke((56,330),'面白くなった',font(132,'Black'),white)
-stroke((64,560),'Ken.T ｜ Claude Codeといっしょに開発中',font(30,'Bold'),white)
+stroke((64,560),'Ken.T ｜ THE SAUNA開発者',font(30,'Bold'),white)
 im.save(D+'eyecatch.png'); print('eyecatch',im.size)
 im.resize((290,int(290*H/W)),Image.LANCZOS).save('/tmp/claude-0/s/735588363923/scratchpad/eyecatch-290.png')
