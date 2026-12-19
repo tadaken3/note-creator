@@ -3,7 +3,7 @@ title: AIでそれっぽいゲームが作れるいま、大事なのは作る�
 hashtags: [個人開発, ゲーム開発, ClaudeCode, サウナ, AIとやってみた]
 eyecatch: img/eyecatch.png
 price: 0
-status: draft
+status: review
 url: 
 ---
 
