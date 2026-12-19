@@ -11,20 +11,17 @@ def font(size,w='Bold'):
 for src,dst in (('01','fig-store'),('06','fig-mushuran')):
     im=Image.open(S+f'screenshots/iphone69/{src}.png').convert('RGB')
     im.resize((1434,660),Image.LANCZOS).save(D+dst+'.png')
-# 見出し画像（1280×670）。明るいままの絵を、紺の帯と黄色の帯ではさむ
-navy=(14,21,36); white=(250,250,250); yel=(255,213,74)
-W,H=1280,670
-TOP,BOT=255,200
-s=Image.open(S+'creative/search.png').convert('RGB')
-sc=W/s.width*1.0; s=s.resize((int(s.width*sc)+1,int(s.height*sc)+1),Image.NEAREST)
-y0=int((s.height-H)*0.62)+25; art=ImageEnhance.Color(s.crop((0,y0,W,y0+H))).enhance(1.15)
-im=art.copy()
+# 見出し画像（1280×670）。左に黄色い面と「本日／リリース」、右にロゴ入りの絵
+navy=(14,21,36); yel=(255,213,74); red=(232,64,48)
+W,H=1280,670; AW=700
+a=Image.open(S+'creative/search_logo.png').convert('RGB')
+sc=max(AW/a.width,H/a.height); a=a.resize((int(a.width*sc)+1,int(a.height*sc)+1),Image.NEAREST)
+x0=int((a.width-AW)*0.42); y0=int((a.height-H)*0.6); a=a.crop((x0,y0,x0+AW,y0+H))
+im=Image.new('RGB',(W,H),yel); im.paste(a,(W-AW,0))
 d=ImageDraw.Draw(im)
-d.rectangle((0,0,W,TOP),fill=navy)
-d.text((W//2,52),'サウナ好きのための',font=font(66,'Black'),fill=yel,anchor='mm')
-d.text((W//2,165),'サウナのゲームを',font=font(140,'Black'),fill=white,anchor='mm')
-d.rectangle((0,H-BOT,W,H),fill=yel)
-d.text((W//2,H-BOT//2-8),'リリースしました',font=font(150,'Black'),fill=navy,anchor='mm')
-d.rectangle((W-372,H-BOT-44,W,H-BOT),fill=navy)
-d.text((W-20,H-BOT-22),'Ken.T ｜ THE SAUNA開発者',font=font(24,'Bold'),fill=white,anchor='rm')
+d.polygon([(W-AW,0),(W-AW+80,0),(W-AW,H)],fill=yel)
+d.text((50,40),'サウナ経営ゲーム',font=font(52,'Black'),fill=navy)
+d.text((40,110),'本日',font=font(240,'Black'),fill=navy)
+d.text((44,380),'リリース',font=font(132,'Black'),fill=red)
+d.text((50,600),'Ken.T ｜ THE SAUNA開発者',font=font(28,'Bold'),fill=navy)
 im.save(D+'eyecatch.png'); print(im.size)
