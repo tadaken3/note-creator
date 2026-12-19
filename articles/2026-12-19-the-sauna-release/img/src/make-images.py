@@ -25,4 +25,7 @@ d.text((50,88),'サウナ経営ゲーム',font=font(50,'Black'),fill=navy)
 d.text((40,128),'本日',font=font(230,'Black'),fill=navy)
 d.text((44,390),'リリース',font=font(132,'Black'),fill=red)
 d.text((50,608),'Ken.T ｜ THE SAUNA開発者',font=font(28,'Bold'),fill=navy)
+# 絵の下に、ゲームのゴールを紺の帯で入れる（斜めの切り口に合わせる）
+d.polygon([(W-AW+10,H-84),(W,H-84),(W,H),(W-AW,H)],fill=navy)
+d.text((W-AW//2+4,H-44),'めざせムシュラン「今行くべき11施設」',font=font(36,'Black'),fill=yel,anchor='mm')
 im.save(D+'eyecatch.png'); print(im.size)
