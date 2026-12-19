@@ -1,5 +1,5 @@
 ---
-title: サウナ経営ゲーム「THE SAUNA」をリリースしました
+title: サウナ好きのためのサウナ経営ゲーム「THE SAUNA」をリリースしました
 hashtags: [個人開発, ゲーム開発, サウナ, ClaudeCode, アプリ]
 eyecatch: img/eyecatch.png
 price: 0
