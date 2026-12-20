@@ -109,9 +109,5 @@ def goods_shot(fig,shot):
         circle(pad+26,y+26,n); d.text((pad+70,y+26),text,font=font(34,'Bold'),fill=white,anchor='lm'); y+=64
     c.save(D+fig); print(fig,c.size)
 goods_shot('fig-restock.png','89e22f9-goods.png')
-table('fig-tutorial.png','チュートリアルの白い枠のずれ',['','最初のやり方','変えたあと'],
-      [['直し方','ずれを1つずつ直す','押せる所をしぼる'],
-       ['確認','スクショ36枚','枠の外を150回ずつ押す'],
-       ['章の数','13章','8章']],
-      [220,440,508],hi=lambda r,i:i==2)
+# fig-tutorial は make-before-after.py で作る（研修の画面と章の数）
 # 見出し画像は make-eyecatch.py で作る

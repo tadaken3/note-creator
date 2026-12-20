@@ -1,6 +1,7 @@
 # 前とあとの画面を縦に並べた図を作る。リポジトリの直下で
 #   python3 articles/2026-12-19-remove-buttons-better-game/img/src/make-before-after.py
 # 画面の数字は、撮るために入れた見本の店のもの。画面は、ゲームのリポジトリの古いコミットを作業ツリーにして shot.py / save_shot.py で撮ったもの（img/src/shots/）
+#   研修: 7519f76 の1つ前 6d6f5e7（前）と 406dedf（あと）を tut_shot.py で
 #   客層: e644897 の1つ前の「方針」（前）と、e644897 の客層の内わけ（あと）  セーブ: 86d6dc8 の1つ前（前）と 0048c21（あと）
 from PIL import Image, ImageDraw, ImageFont
 FP='/tmp/claude-0/s/735588363923/scratchpad/fonts/NotoSansJP.ttf'
@@ -44,3 +45,30 @@ fig('fig-policy.png','客層を選ぶボタンを消した',
 fig('fig-save.png','注意書きより、消えない作りに',
     ('86d6dc8p-title_confirm.png','前','「はじめから」でいまの店が消えた'),
     ('0048c21-slots.png','あと','お店を3つまで残せる'))
+fig('fig-tutorial.png','チュートリアルで押せる所をしぼった',
+    ('6d6f5e7-expand_panel.png','前','枠がロッカーのカードをかこんだ'),
+    ('406dedf-expand_block.png','あと','枠の外は押せない'))
+red=(244,114,128); card=(36,48,72); line=(44,58,84)
+def chapters(out):
+    """研修の章を、前の13章とあとの8章で並べて、図の下に足す（406dedf で消した5章に線）"""
+    top=Image.open(D+out).convert('RGB'); W=top.width; pad=40
+    names=['ようこそ','目標','お客さん','ととのう','速さ','口コミ\n待ち','外気浴','建てる','損益','毎月の\n費用','清掃','ムシュラン','おしまい']
+    cut={'速さ','口コミ\n待ち','損益','毎月の\n費用','ムシュラン'}
+    g,ch=12,104; cw=(W-pad*2-g*12)//13
+    H=130+2*(ch+110)+20
+    c=Image.new('RGB',(W,top.height+H),bg); c.paste(top,(0,0)); d=ImageDraw.Draw(c)
+    y=top.height+20
+    d.text((pad,y),'章の数も、13章から8章に',font=font(60,'Black'),fill=white)
+    for row,(tag,lst) in enumerate((('前 13章',names),('あと 8章',[n for n in names if n not in cut]))):
+        yy=y+180+row*(ch+110)
+        d.text((pad,yy-14),tag,font=font(44,'Black'),fill=yel if row else gray,anchor='ld')
+        for k,n in enumerate(lst):
+            x=pad+k*(cw+g); gone=row==0 and n in cut
+            d.rounded_rectangle((x,yy,x+cw,yy+ch),radius=12,fill=bg if gone else card,outline=line if gone else (yel if row else line),width=3)
+            fs=36
+            while max(d.textlength(l,font=font(fs,'Bold')) for l in n.split('\n'))>cw-14: fs-=1   # 長い章名は字を小さく
+            if '\n' in n: fs=32
+            d.multiline_text((x+cw//2,yy+ch//2),n,font=font(fs,'Bold'),align='center',spacing=2,fill=gray if gone else white,anchor='mm')
+            if gone: d.line([(x+10,yy+ch//2),(x+cw-10,yy+ch//2)],fill=red,width=4)
+    c.save(D+out); print(out,c.size)
+chapters('fig-tutorial.png')
