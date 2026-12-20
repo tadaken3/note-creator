@@ -7,7 +7,7 @@ kpi = [
     ('2,170', '「サウナ風呂」許可施設（2025年度末）', '2020年度の1,365から1.6倍'),
     ('51.3件', '山梨県の人口10万人あたり施設数', '全国平均11.2件の4.6倍'),
 ]
-figs = ['fig1-sauna-population', 'fig2-sauna-buro', 'fig3-sento', 'fig6-permits', 'fig4-prefecture', 'fig5-finland']
+figs = ['fig1-sauna-population', 'fig2-sauna-buro', 'fig6-permits', 'fig4-prefecture', 'fig5-finland']
 src = [
     '日本サウナ・温冷浴総合研究所「日本のサウナ実態調査2026」（2026年3月発表。18〜69歳1万人のネット調査を人口推計でウエイトバック）',
     '厚生労働省「衛生行政報告例」各年度（e-Stat）。「サウナ風呂」は公衆浴場の許可区分の1つで、サウナのある施設の全数ではない。許可と廃止の件数は公衆浴場全体',
@@ -15,7 +15,7 @@ src = [
     'Statistics Finland「Dwelling stock and amenities 1960–2019」／thisisFINLAND（約330万は別荘・公衆サウナを含む推計）',
 ]
 k = ''.join(f'<div class="k"><b>{a}</b><span>{b}</span><i>{c}</i></div>' for a, b, c in kpi)
-g = ''.join(f'<img src="../{f}.png">' for f in figs)
+g = '<div class="g g2">' + ''.join(f'<img src="../{f}.png">' for f in figs[:2]) + '</div><div class="g g3">' + ''.join(f'<img src="../{f}.png">' for f in figs[2:]) + '</div>'
 s = ''.join(f'<li>{x}</li>' for x in src)
 html = f'''<!DOCTYPE html><html><head><meta charset="utf-8">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@500;700;900&display=block" rel="stylesheet">
@@ -31,14 +31,16 @@ h1{{margin:0;font-size:17pt;font-weight:900;line-height:1.25}}
 .k b{{font-size:15pt;font-weight:900;color:#f5f7fa}}
 .k span{{font-size:7pt;font-weight:700;color:#f5f7fa;line-height:1.35}}
 .k i{{font-style:normal;font-size:6.6pt;color:#96a0b2;font-weight:500}}
-.g{{display:grid;grid-template-columns:1fr 1fr;gap:2mm;align-items:start}}
+.g{{display:grid;gap:2mm;align-items:start}}.g2{{grid-template-columns:1fr 1fr}}.g3{{grid-template-columns:1fr 1fr 1fr}}
 .g img{{width:100%;display:block;border-radius:2mm;border:.3mm solid #2c3a54}}
 .side{{background:#17223a;border-radius:2mm;padding:3mm 3.4mm;font-size:7pt;line-height:1.55;color:#c9d0dc}}
 .side h2{{margin:0 0 1.2mm;font-size:8.6pt;color:#f5f7fa}}
 .side ol{{margin:0 0 2mm;padding-left:4mm}}
 .side ul{{margin:0;padding-left:4mm;color:#96a0b2;font-size:6.4pt}}
 .pts{{margin:0;padding:2.2mm 3mm 2.2mm 7mm;background:#17223a;border-radius:2mm;font-size:7.4pt;line-height:1.55;color:#dfe4ec;font-weight:500}}
-.src{{margin:0;padding-left:3.5mm;font-size:5.9pt;line-height:1.5;color:#96a0b2}}
+.src{{margin:0;padding-left:3.5mm;font-size:6.3pt;line-height:1.55;color:#b4bccb}}
+.sbox{{background:#17223a;border-radius:2mm;padding:3mm}}.sbox h2{{margin:0 0 1.5mm;font-size:8.5pt}}
+.sbox li{{margin-bottom:1.2mm}}
 .f{{margin-top:auto;display:flex;flex-direction:column;gap:1mm}}
 .by{{font-size:6.4pt;color:#96a0b2;text-align:right}}
 </style></head><body><div class="p">
@@ -50,8 +52,7 @@ h1{{margin:0;font-size:17pt;font-weight:900;line-height:1.25}}
 <li>月4回以上のヘビー層は2025年度に増えたが、2018〜2020年度の約340万人にはまだ届かない</li>
 <li>「サウナ風呂」の許可施設は2020年度を底に47都道府県すべてで増加。銭湯は30年で約4分の1に</li>
 <li>公衆浴場の新規の許可は2020年度の651件から増え、2023年度は廃止を上回った</li></ol>
-<div class="g">{g}
-</div>
+{g}
 <div class="f"><ul class="src">{s}</ul><span class="by">作成：Ken.T（2026年12月20日）</span></div>
 </div></body></html>'''
 open(os.path.join(H, 'onepager.html'), 'w', encoding='utf-8').write(html)
