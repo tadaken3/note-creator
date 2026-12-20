@@ -1,14 +1,25 @@
 <!DOCTYPE html><html><head><meta charset="utf-8">
-<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@700;900&display=block" rel="stylesheet">
-<!-- 見出し画像（1280×670）。ゲームの画面を暗くして、短い句を2行で載せる。node render.js で書き出す -->
-<style>body{margin:0}.w{width:1280px;height:670px;position:relative;overflow:hidden;font-family:'Noto Sans JP',sans-serif;background:#0e1524}
-.bg{position:absolute;inset:0;background:url(game-store.png) center/cover;image-rendering:pixelated;filter:brightness(.55)}
-.ov{position:absolute;inset:0;background:rgba(14,21,36,.42)}
-.t{position:absolute;left:60px;color:#f5f7fa;font-weight:900;-webkit-text-stroke:0;text-shadow:0 0 6px #0e1524,0 0 6px #0e1524,0 0 12px #0e1524}
-.s{top:58px;font-size:42px;font-weight:700}.l1{top:150px;font-size:118px}.l2{top:320px;font-size:118px;color:#ffd54a}
-.by{top:572px;font-size:30px;font-weight:700}</style></head><body><div class="w">
-<div class="bg"></div><div class="ov"></div>
-<div class="t s">サウナの統計を調べたら</div>
+<link href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Noto+Sans+JP:wght@700;900&display=block" rel="stylesheet">
+<!-- 見出し画像（1280×670）。図と同じサウナ室の板張り。右にゲーム画面を溶かし込み、左に短い句を2行で載せる。node render.js で書き出す -->
+<style>body{margin:0}
+.w{width:1280px;height:670px;position:relative;overflow:hidden;font-family:'Noto Sans JP',sans-serif;
+ background:
+  radial-gradient(ellipse 70% 45% at 30% 0%,rgba(255,235,210,.16),transparent 70%),
+  radial-gradient(ellipse 80% 40% at 40% 105%,rgba(240,100,42,.30),transparent 70%),
+  repeating-linear-gradient(90deg,#24170f 0 156px,#140c07 156px 160px),#1c120c}
+.grain{position:absolute;inset:0;opacity:.35;mix-blend-mode:overlay;
+ background:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='400' height='400'><filter id='f'><feTurbulence type='fractalNoise' baseFrequency='.012 .5' numOctaves='3' seed='4'/><feColorMatrix values='0 0 0 0 .6  0 0 0 0 .4  0 0 0 0 .25  0 0 0 1.2 -.2'/></filter><rect width='400' height='400' filter='url(%23f)'/></svg>")}
+.game{position:absolute;right:0;top:0;width:640px;height:670px;background:url(game-store.png) 35% center/cover;image-rendering:pixelated;
+ filter:brightness(.8) saturate(1.1);
+ -webkit-mask-image:linear-gradient(90deg,transparent 0,#000 55%)}
+.t{position:absolute;left:64px;color:#fbf1e2;text-shadow:0 4px 0 #0b0604,0 0 18px #0b0604,0 0 30px #0b0604}
+.tag{top:56px;left:64px;position:absolute;padding:10px 26px;border-radius:12px;font:900 34px 'Noto Sans JP';color:#2a1a10;
+ background:linear-gradient(#d9ad78,#b98b5a);box-shadow:0 5px 0 #5c4030,0 10px 18px rgba(0,0,0,.5)}
+.l1{top:170px;font:400 96px/1 'Dela Gothic One'}
+.l2{top:310px;font:400 104px/1 'Dela Gothic One';color:#ffcf5a;text-shadow:0 4px 0 #0b0604,0 0 24px rgba(255,138,61,.75),0 0 50px rgba(240,100,42,.5)}
+.by{top:584px;font-size:30px;font-weight:700}</style></head><body><div class="w">
+<div class="grain"></div><div class="game"></div>
+<div class="tag">サウナの統計を調べたら</div>
 <div class="t l1">行く人は減ったのに</div>
-<div class="t l2">サウナは増えていた</div>
+<div class="t l2">サウナは<br>増えていた</div>
 <div class="t by">Ken.T ｜ THE SAUNA開発者</div></div></body></html>

@@ -18,33 +18,33 @@ k = ''.join(f'<div class="k"><b>{a}</b><span>{b}</span><i>{c}</i></div>' for a, 
 g = '<div class="g g2">' + ''.join(f'<img src="../{f}.png">' for f in figs[:2]) + '</div><div class="g g3">' + ''.join(f'<img src="../{f}.png">' for f in figs[2:]) + '</div>'
 s = ''.join(f'<li>{x}</li>' for x in src)
 html = f'''<!DOCTYPE html><html><head><meta charset="utf-8">
-<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@500;700;900&display=block" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Noto+Sans+JP:wght@500;700;900&display=block" rel="stylesheet">
 <style>
 @page{{size:A4;margin:0}}
 *{{box-sizing:border-box}}
-html,body{{margin:0;background:#0e1524;color:#f5f7fa;font-family:'Noto Sans JP',sans-serif;-webkit-print-color-adjust:exact;print-color-adjust:exact}}
-.p{{width:210mm;height:297mm;padding:8mm 9mm 6mm;display:flex;flex-direction:column;gap:2mm;overflow:hidden}}
-h1{{margin:0;font-size:17pt;font-weight:900;line-height:1.25}}
-.lead{{margin:1mm 0 0;font-size:8.6pt;color:#96a0b2;font-weight:700}}
+html,body{{margin:0;background:#1c120c;color:#fbf1e2;font-family:'Noto Sans JP',sans-serif;-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+.p{{background:radial-gradient(ellipse 80% 18% at 50% 0%,rgba(255,235,210,.12),transparent 70%),radial-gradient(ellipse 90% 12% at 50% 100%,rgba(240,100,42,.22),transparent 70%),repeating-linear-gradient(90deg,#22160e 0 22mm,#160e08 22mm 22.5mm);width:210mm;height:297mm;padding:8mm 9mm 6mm;display:flex;flex-direction:column;gap:2mm;overflow:hidden}}
+h1{{margin:0;font:400 19pt/1.25 'Dela Gothic One';text-shadow:0 .6mm 0 #0b0604}}h1 em{{font-style:normal;color:#ffcf5a}}
+.lead{{margin:1mm 0 0;font-size:8.6pt;color:#c9a888;font-weight:700}}
 .ks{{display:grid;grid-template-columns:repeat(4,1fr);gap:2.4mm}}
-.k{{background:#17223a;border-radius:2mm;padding:2.4mm 2.8mm;display:flex;flex-direction:column;gap:.6mm}}
-.k b{{font-size:15pt;font-weight:900;color:#f5f7fa}}
-.k span{{font-size:7pt;font-weight:700;color:#f5f7fa;line-height:1.35}}
-.k i{{font-style:normal;font-size:6.6pt;color:#96a0b2;font-weight:500}}
+.k{{border-top:1mm solid #b98b5a;background:rgba(12,7,4,.62);border-radius:2mm;padding:2.4mm 2.8mm;display:flex;flex-direction:column;gap:.6mm}}
+.k b{{font:400 16pt 'Dela Gothic One';color:#ffcf5a}}
+.k span{{font-size:7pt;font-weight:700;color:#fbf1e2;line-height:1.35}}
+.k i{{font-style:normal;font-size:6.6pt;color:#c9a888;font-weight:500}}
 .g{{display:grid;gap:2mm;align-items:start}}.g2{{grid-template-columns:1fr 1fr}}.g3{{grid-template-columns:1fr 1fr 1fr}}
-.g img{{width:100%;display:block;border-radius:2mm;border:.3mm solid #2c3a54}}
-.side{{background:#17223a;border-radius:2mm;padding:3mm 3.4mm;font-size:7pt;line-height:1.55;color:#c9d0dc}}
-.side h2{{margin:0 0 1.2mm;font-size:8.6pt;color:#f5f7fa}}
+.g img{{width:100%;display:block;border-radius:2mm;border:.3mm solid #5c4030}}
+.side{{background:rgba(12,7,4,.62);border-radius:2mm;padding:3mm 3.4mm;font-size:7pt;line-height:1.55;color:#e6d3bd}}
+.side h2{{margin:0 0 1.2mm;font-size:8.6pt;color:#fbf1e2}}
 .side ol{{margin:0 0 2mm;padding-left:4mm}}
-.side ul{{margin:0;padding-left:4mm;color:#96a0b2;font-size:6.4pt}}
-.pts{{margin:0;padding:2.2mm 3mm 2.2mm 7mm;background:#17223a;border-radius:2mm;font-size:7.4pt;line-height:1.55;color:#dfe4ec;font-weight:500}}
-.src{{margin:0;padding-left:3.5mm;font-size:6.3pt;line-height:1.55;color:#b4bccb}}
-.sbox{{background:#17223a;border-radius:2mm;padding:3mm}}.sbox h2{{margin:0 0 1.5mm;font-size:8.5pt}}
+.side ul{{margin:0;padding-left:4mm;color:#c9a888;font-size:6.4pt}}
+.pts{{margin:0;padding:2.2mm 3mm 2.2mm 7mm;background:rgba(12,7,4,.62);border-radius:2mm;font-size:7.4pt;line-height:1.55;color:#f3e5d2;font-weight:500}}
+.src{{margin:0;padding-left:3.5mm;font-size:6.3pt;line-height:1.55;color:#c9a888}}
+.sbox{{background:rgba(12,7,4,.62);border-radius:2mm;padding:3mm}}.sbox h2{{margin:0 0 1.5mm;font-size:8.5pt}}
 .sbox li{{margin-bottom:1.2mm}}
 .f{{margin-top:auto;display:flex;flex-direction:column;gap:1mm}}
-.by{{font-size:6.4pt;color:#96a0b2;text-align:right}}
+.by{{font-size:6.4pt;color:#c9a888;text-align:right}}
 </style></head><body><div class="p">
-<div><h1>数字で見る、日本と世界のサウナ</h1>
+<div><h1>数字で見る、<em>日本と世界のサウナ</em></h1>
 <p class="lead">サウナに行く人はコロナ禍で減ったまま。一方で「サウナ風呂」の施設は増えている</p></div>
 <div class="ks">{k}</div>
 <ol class="pts">
