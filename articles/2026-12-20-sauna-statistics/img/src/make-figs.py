@@ -183,6 +183,17 @@ figs['fig6-permits'] = (page('新しく開く浴場が増え、閉じる数と�
     '公衆浴場の新規の営業許可と廃止の件数（年度中）。2020年度の廃止1,219件は、その年だけ多い', ''.join(s),
     '出典：厚生労働省「衛生行政報告例」（e-Stat）。銭湯、サウナ、スーパー銭湯などを含む公衆浴場全体の件数で、サウナだけの数ではない。<br>2010年度は宮城・福島の一部を含まない', 760))
 
+# 7. THE SAUNA の3つの場所と現実の統計（note は表を表示できないので画像にする）
+rows3 = [('都心', '狭くて家賃が高い<br>サウナ好きが中心', '東京は人口10万人あたり6.9件<br>「サウナ風呂」は5年で211→322'),
+         ('地方都市', '街の銭湯を継ぐ<br>常連と家族連れ', '銭湯は30年で<br>9,461→2,614'),
+         ('山あい', '家賃が安い<br>口コミとSNSが頼り', '人口10万人あたり<br>山梨51.3件、長野29.9件')]
+tr = ''.join(f'<tr><td class="a">{a}</td><td>{b}</td><td class="c">{c}</td></tr>' for a, b, c in rows3)
+tbl = f"""<style>table{{width:100%;border-collapse:collapse;font-size:28px}}th{{text-align:left;color:{TXT2};font-size:24px;font-weight:700;padding:0 20px 14px;border-bottom:2px solid {TXT2}}}
+td{{padding:22px 20px;border-bottom:2px solid {GRID};font-weight:700;line-height:1.45;vertical-align:middle}}td.a{{font-size:34px;font-weight:900;white-space:nowrap}}td.c{{color:#ffd54a}}</style>
+<table><tr><th>場所</th><th>ゲームでは</th><th style="color:#ffd54a">現実の統計</th></tr>{tr}</table>"""
+figs['fig-places'] = (page('「THE SAUNA」の3つの場所と、現実の統計', '店を開く場所を最初に3つから選ぶ', tbl,
+    '出典：厚生労働省「衛生行政報告例」、サウナイキタイ（2026年12月20日取得）、総務省「人口推計」', 700))
+
 for k, (html, ) in ((k, (v,)) for k, v in figs.items()):
     open(os.path.join(H, k + '.html'), 'w', encoding='utf-8').write(html)
 json.dump(list(figs), open(os.path.join(H, 'figs.json'), 'w'))
