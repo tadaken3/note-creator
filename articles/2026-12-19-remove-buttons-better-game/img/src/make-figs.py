@@ -27,11 +27,60 @@ def table(path,title,cols,rows,widths,hi=None,note=None):
     if note: d.text((pad,y+26),note,font=font(30,'Medium'),fill=gray)
     im.save(D+path); print(path,im.size)
 
-table('fig-restock.png','グッズの自動補充で試した3つの案',['案','試してどうだったか'],
-      [['売り切れたら自動で補充','損のしようがなく、遊びが消える'],
-       ['届くまで1週間の罰を足す','後付け感が強い'],
-       ['在庫があっても毎月かならず届く','量を読む悩みが残る']],
-      [560,608],hi=lambda r,i:r==2,note='最後に残ったのは、いちばん単純な3つ目')
+# 自動補充で試した3つの案を、在庫の動きのグラフで図にする（数字のない模式図）
+red=(244,114,128); card=(24,33,52)
+def restock_diagram(path):
+    W=1280; pad=40; ch=250; top=120
+    cases=[('案1','売り切れたら自動で補充','✕','自動のあいだは、損のしようがない。遊びが消える'),
+           ('案2','届くまで1週間の罰を足す','✕','売り切れたら、1週間届かない。後付け感が強い'),
+           ('案3','在庫があっても毎月かならず届く','○','多すぎれば余り、少なければ売り切れる。量を読む悩みが残る')]
+    H=top+len(cases)*(ch+24)+20
+    im=Image.new('RGB',(W,H),bg); d=ImageDraw.Draw(im)
+    d.text((pad+16,44),'グッズの自動補充で試した3つの案',font=font(40,'Black'),fill=white)
+    gx0,gw=pad+700,W-pad-700-pad-24     # グラフの場所
+    for k,(tag,name,mark,note) in enumerate(cases):
+        y=top+k*(ch+24); last=k==2
+        d.rounded_rectangle((pad,y,W-pad,y+ch),radius=18,fill=card,outline=acc if last else line,width=4 if last else 2)
+        d.rounded_rectangle((pad+24,y+24,pad+24+86,y+70),radius=10,fill=acc if last else line)
+        d.text((pad+67,y+47),tag,font=font(28,'Black'),fill=bg if last else white,anchor='mm')
+        d.text((pad+128,y+47),name,font=font(32,'Black'),fill=acc if last else white,anchor='lm')
+        cx,cy,r=pad+56,y+122,26   # ○ と ✕ は線で描く（フォントに✕がない）
+        if mark=='○': d.ellipse((cx-r,cy-r,cx+r,cy+r),outline=green,width=7)
+        else:
+            d.line([(cx-r,cy-r),(cx+r,cy+r)],fill=red,width=8); d.line([(cx-r,cy+r),(cx+r,cy-r)],fill=red,width=8)
+        for n,ln in enumerate((note.split('。')[0]+'。',note.split('。')[1])):
+            d.text((pad+100,y+100+n*44),ln,font=font(28,'Bold'),fill=white if n==0 else gray,anchor='lm')
+        # グラフ: 横が時間、縦が在庫
+        x0,y0,y1=gx0,y+ch-40,y+30; d.line([(x0,y1),(x0,y0),(x0+gw,y0)],fill=gray,width=3)
+        d.text((x0+8,y1-4),'在庫',font=font(22,'Bold'),fill=gray,anchor='la')
+        d.text((x0+gw,y0+8),'時間',font=font(22,'Bold'),fill=gray,anchor='ra')
+        hy=lambda v:y0-(y0-y1)*v      # 在庫(0..1)を縦の位置に
+        pts=[]
+        if k==0:   # 売れて減り、0になった瞬間にもどる
+            t=0
+            for _ in range(4): pts+= [(t,0.8),(t+0.25,0.0),(t+0.25,0.8)]; t+=0.25
+        elif k==1: # 0のまま1週間売れない
+            t=0
+            for _ in range(2): pts+=[(t,0.8),(t+0.25,0.0),(t+0.5,0.0),(t+0.5,0.8)]; t+=0.5
+            zs=[(0.25,0.5),(0.75,1.0)]
+        else:      # 月のはじめにかならず届く。余る月と売り切れる月がある
+            pts=[(0,0.55),(0.22,0.25),(0.25,0.25),(0.25,0.75),(0.47,0.45),(0.5,0.45),(0.5,0.95),(0.72,0.6),(0.75,0.6),(0.75,0.6),(0.86,0.0),(1.0,0.0)]
+        xy=[(x0+gw*t,hy(v)) for t,v in pts]
+        if k==1:
+            for a,b in zs:
+                d.rectangle((x0+gw*a,hy(0.18),x0+gw*b,y0-2),fill=(70,30,40))
+            d.text((x0+gw*0.375,hy(0.30)),'届くまで1週間',font=font(22,'Bold'),fill=red,anchor='mm')
+        if k==2:
+            for t in (0.25,0.5,0.75):
+                d.line([(x0+gw*t,y1+4),(x0+gw*t,y0)],fill=line,width=2)
+                d.text((x0+gw*t,y1-2),'毎月',font=font(20,'Bold'),fill=gray,anchor='md')
+            d.text((x0+gw*0.5-10,hy(0.98)),'余る',font=font(22,'Bold'),fill=acc,anchor='rm')
+            d.text((x0+gw*0.93,hy(0.25)),'売り切れ',font=font(22,'Bold'),fill=red,anchor='mm')
+        if k==0:
+            d.text((x0+gw*0.55,hy(0.98)),'0になったらすぐ届く',font=font(22,'Bold'),fill=gray,anchor='mm')
+        d.line(xy,fill=acc if last else white,width=5,joint='curve')
+    im.save(D+path); print(path,im.size)
+restock_diagram('fig-restock.png')
 # 3つの案の表の下に、いまの仕入れの画面（ゲームの main 89e22f9 を shot.py で撮ったもの）を、印をつけて足す。
 # サウナハットの1行から、品名・在庫・来月の数（左）と、毎月の発注のボタン（右）だけを切り出して並べる。
 def goods_shot(fig,shot):
