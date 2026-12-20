@@ -32,24 +32,21 @@ table('fig-restock.png','グッズの自動補充で試した3つの案',['案',
        ['届くまで1週間の罰を足す','後付け感が強い'],
        ['在庫があっても毎月かならず届く','量を読む悩みが残る']],
       [560,608],hi=lambda r,i:r==2,note='最後に残ったのは、いちばん単純な3つ目')
+# 3つの案の表の下に、いまのグッズの画面（ゲームの main 89e22f9 の説明書用の画面）を足す
+def append_shot(fig,shot,tag,label,crop):
+    from PIL import Image as I
+    top=I.open(D+fig).convert('RGB'); sh=I.open(D+'src/shots/'+shot).convert('RGB').crop(crop)
+    W=top.width; pad=56; H=top.height+66+sh.height+40
+    c=I.new('RGB',(W,H),bg); c.paste(top,(0,0)); d=ImageDraw.Draw(c); y=top.height
+    tw=d.textlength(tag,font=font(30,'Black'))
+    d.rounded_rectangle((pad,y,pad+tw+32,y+50),radius=10,fill=acc)
+    d.text((pad+16,y+25),tag,font=font(30,'Black'),fill=bg,anchor='lm')
+    d.text((pad+tw+52,y+25),label,font=font(30,'Bold'),fill=white,anchor='lm')
+    c.paste(sh,((W-sh.width)//2,y+66)); c.save(D+fig); print(fig,c.size)
+append_shot('fig-restock.png','89e22f9-manage_goods.png','いま','毎月届く。来月の数は、買いたい人の数（需要）に合わせる',(0,60,1024,505))
 table('fig-tutorial.png','チュートリアルの白い枠のずれ',['','最初のやり方','変えたあと'],
       [['直し方','ずれを1つずつ直す','押せる所をしぼる'],
        ['確認','スクショ36枚','枠の外を150回ずつ押す'],
        ['章の数','13章','8章']],
       [220,440,508],hi=lambda r,i:i==2)
-
-# 見出し画像（1280×670）。店の画面を暗くして、短い句を2行で載せる
-W,H=1280,670
-s=Image.open(D+'fig-store.png').convert('RGB')
-sc=max(W/s.width,H/s.height); s=s.resize((int(s.width*sc)+1,int(s.height*sc)+1),Image.LANCZOS)
-x0=(s.width-W)//2; y0=(s.height-H)//2; s=s.crop((x0,y0,x0+W,y0+H))
-im=Image.blend(ImageEnhance.Brightness(s).enhance(0.55),Image.new('RGB',(W,H),bg),0.45)
-d=ImageDraw.Draw(im)
-def stroke(xy,t,f,fill):
-    d.text(xy,t,font=f,fill=fill,stroke_width=6,stroke_fill=bg)
-stroke((64,60),'THE SAUNAの開発メモから',font(34,'Bold'),white)
-stroke((56,150),'ボタンを消したら',font(132,'Black'),acc)
-stroke((56,330),'面白くなった',font(132,'Black'),white)
-stroke((64,560),'Ken.T ｜ THE SAUNA開発者',font(30,'Bold'),white)
-im.save(D+'eyecatch.png'); print('eyecatch',im.size)
-im.resize((290,int(290*H/W)),Image.LANCZOS).save('/tmp/claude-0/s/735588363923/scratchpad/eyecatch-290.png')
+# 見出し画像は make-eyecatch.py で作る

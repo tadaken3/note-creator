@@ -7,7 +7,7 @@ def font(size,w='Bold'):
     f=ImageFont.truetype(FP,size); f.set_variation_by_name(w); return f
 bg=(14,21,36); white=(245,247,250); acc=(255,213,74)
 W,H=1280,670
-s=Image.open(D+'fig-store.png').convert('RGB')
+s=Image.open(D+'src/store-bg.png').convert('RGB')  # 12/12 の記事の店の画面
 sc=max(W/s.width,H/s.height); s=s.resize((int(s.width*sc)+1,int(s.height*sc)+1),Image.NEAREST)
 x0=(s.width-W)//2; y0=(s.height-H)//2; s=s.crop((x0,y0,x0+W,y0+H))
 im=Image.blend(ImageEnhance.Brightness(s).enhance(0.6),Image.new('RGB',(W,H),bg),0.4)
