@@ -1,7 +1,7 @@
 # 前とあとの画面を縦に並べた図を作る。リポジトリの直下で
 #   python3 articles/2026-12-19-remove-buttons-better-game/img/src/make-before-after.py
 # 画面の数字は、撮るために入れた見本の店のもの。画面は、ゲームのリポジトリの古いコミットを作業ツリーにして shot.py / save_shot.py で撮ったもの（img/src/shots/）
-#   客層: e644897 の1つ前（前）と e644897（あと）  セーブ: 86d6dc8 の1つ前（前）と 0048c21（あと）
+#   客層: e644897 の1つ前の「方針」（前）と、e644897 の客層の内わけ（あと）  セーブ: 86d6dc8 の1つ前（前）と 0048c21（あと）
 from PIL import Image, ImageDraw, ImageFont
 FP='/tmp/claude-0/s/735588363923/scratchpad/fonts/NotoSansJP.ttf'
 D='articles/2026-12-19-remove-buttons-better-game/img/'
@@ -38,10 +38,9 @@ def fig(out,title,before,after,crop=None,first=None):
     d.polygon([(mx-22,my-38),(mx+28,my),(mx-22,my+38)],fill=yel)
     c.save(D+out); print(out,c.size)
 fig('fig-policy.png','客層を選ぶボタンを消した',
-    ('e644897p-方針.png','前','「−」「＋」で選んでいた'),
-    ('e644897-方針.png','あと','店の中身で決まり、見るだけに'),
-    crop=(0,60,1024,320),
-    first=('e644897p-方針_guests.png','まず','先月のお客さんを、客層ごとに見られるようにした',(0,60,1024,510)))
+    ('e644897p-方針.png','前','客層を「−」「＋」で選んでいた'),
+    ('e644897-方針_guests.png','あと','客層ごとの★を見られるように'),
+    crop=(0,60,1024,510))
 fig('fig-save.png','注意書きより、消えない作りに',
     ('86d6dc8p-title_confirm.png','前','「はじめから」でいまの店が消えた'),
     ('0048c21-slots.png','あと','お店を3つまで残せる'))
