@@ -153,6 +153,36 @@ figs['fig5-finland'] = (page('フィンランドでは、住まいの半分以�
     'サウナ付きの住戸の割合（別荘を除く）。2019年は 3,075,628戸のうち 1,686,213戸', ''.join(s),
     '出典：Statistics Finland「Dwelling stock and amenities 1960–2019」。別荘や公衆サウナを含めた総数は約330万とされる（thisisFINLAND）', 760))
 
+# 6. 公衆浴場の営業許可と廃止（年度中）
+pb = [r for r in b if int(r['年度']) >= 2010]
+px = [int(r['年度']) for r in pb]; pp = [int(r['営業許可件数（年度中）']) for r in pb]; pc = [int(r['営業廃止件数（年度中）']) for r in pb]
+cw, ch, L, T = 1168, 420, 90, 40
+X = lambda v: L + (v - px[0]) / (px[-1] - px[0]) * (cw - L - 150)
+Yv = lambda v: T + ch - v / 1500 * ch
+s = [f'<svg width="{cw}" height="{ch+T+56}">']
+for g in range(0, 1501, 500):
+    s.append(f'<line x1="{L}" x2="{cw-130}" y1="{Yv(g)}" y2="{Yv(g)}" stroke="{GRID}"/>')
+    s.append(f'<text x="{L-12}" y="{Yv(g)+7}" fill="{AXIS}" font-size="20" text-anchor="end">{fmt(g)}</text>')
+for yv in range(2010, 2026, 5):
+    s.append(f'<text x="{X(yv)}" y="{T+ch+36}" fill="{AXIS}" font-size="22" text-anchor="middle">{yv}</text>')
+for ys, c, lab in ((pc, BLUE, '廃止'), (pp, ORANGE, '新規の許可')):
+    pts = ' '.join(f'{X(x):.1f},{Yv(y):.1f}' for x, y in zip(px, ys))
+    s.append(f'<polyline points="{pts}" fill="none" stroke="{c}" stroke-width="4" stroke-linejoin="round"/>')
+    dy = 8 if lab == '廃止' else 8
+    s.append(f'<text x="{X(px[-1])+14}" y="{Yv(ys[-1])+(-6 if lab=="廃止" else 22)}" fill="{TXT}" font-size="24" font-weight="900">{lab}</text>')
+def dot(x, y, c, lab, dy, anchor='middle'):
+    s.append(f'<circle cx="{X(x)}" cy="{Yv(y)}" r="8" fill="{c}" stroke="{BG}" stroke-width="3"/>')
+    s.append(f'<text x="{X(x)}" y="{Yv(y)+dy}" fill="{TXT}" font-size="24" font-weight="900" text-anchor="{anchor}" stroke="{BG}" stroke-width="8" paint-order="stroke">{lab}</text>')
+i20 = px.index(2020); i23 = px.index(2023)
+dot(2020, pc[i20], BLUE, f'{fmt(pc[i20])}', -20)
+dot(2020, pp[i20], ORANGE, f'{fmt(pp[i20])}', 40)
+s.append(f'<line x1="{X(2023)}" x2="{X(2023)}" y1="{Yv(pp[i23])-12}" y2="{Yv(1420)}" stroke="{TXT2}" stroke-width="2"/>')
+dot(2023, pp[i23], ORANGE, f'2023年度 許可 {fmt(pp[i23])} ＞ 廃止 {fmt(pc[i23])}', Yv(1420)-Yv(pp[i23])-10, 'end')
+s.append('</svg>')
+figs['fig6-permits'] = (page('新しく開く浴場が増え、閉じる数とほぼ並んだ',
+    '公衆浴場の新規の営業許可と廃止の件数（年度中）。2020年度の廃止1,219件は、その年だけ多い', ''.join(s),
+    '出典：厚生労働省「衛生行政報告例」（e-Stat）。銭湯、サウナ、スーパー銭湯などを含む公衆浴場全体の件数で、サウナだけの数ではない。<br>2010年度は宮城・福島の一部を含まない', 760))
+
 for k, (html, ) in ((k, (v,)) for k, v in figs.items()):
     open(os.path.join(H, k + '.html'), 'w', encoding='utf-8').write(html)
 json.dump(list(figs), open(os.path.join(H, 'figs.json'), 'w'))
