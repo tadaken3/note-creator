@@ -58,7 +58,7 @@ tryit(lambda: put(g, "bath", 3))
 tryit(lambda: put(g, "restaurant", 4))
 for item in ("hat", "tshirt", "towel", "sticker"):
     tryit(lambda: g.order(item))
-    tryit(lambda: g.set_goods_auto(item, "same"))
+    tryit(lambda: g.set_goods_auto(item, "high" if item == "hat" else "same"))
 g.fame, g.fans, g.month, g.funds = 1.3, 340.0, 13, 28_400_000
 tryit(lambda: setattr(v, "speed_index", 1))
 run(c.TICKS_PER_MONTH * 2 + 200)

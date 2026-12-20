@@ -32,32 +32,34 @@ table('fig-restock.png','グッズの自動補充で試した3つの案',['案',
        ['届くまで1週間の罰を足す','後付け感が強い'],
        ['在庫があっても毎月かならず届く','量を読む悩みが残る']],
       [560,608],hi=lambda r,i:r==2,note='最後に残ったのは、いちばん単純な3つ目')
-# 3つの案の表の下に、いまのグッズの画面（ゲームの main 89e22f9 の説明書用の画面）を、印をつけて足す
+# 3つの案の表の下に、いまの仕入れの画面（ゲームの main 89e22f9 を shot.py で撮ったもの）を、印をつけて足す。
+# サウナハットの1行から、品名・在庫・来月の数（左）と、毎月の発注のボタン（右）だけを切り出して並べる。
 def goods_shot(fig,shot):
     from PIL import Image as I
-    top=I.open(D+fig).convert('RGB')
-    X0,Y0,X1,Y1,K=0,124,620,260,2          # 画面（1024×576）の切り抜きと、拡大の倍率（ドットがにじまないよう整数）
-    sh=I.open(D+'src/shots/'+shot).convert('RGB').crop((X0,Y0,X1,Y1))
-    sh=sh.resize((sh.width*K,sh.height*K),I.NEAREST)
-    marks=[((205,130,615,180),'1','仕入れる量は「少なめ・ふつう・大量」から選ぶ'),
-           ((84,226,180,258),None,None),((284,226,496,258),'2','在庫が残っていても、来月の分が届く')]
-    W=top.width; pad=56; sx=(W-sh.width)//2
-    H=top.height+90+sh.height+40+2*64+30
-    c=I.new('RGB',(W,H),bg); c.paste(top,(0,0)); d=ImageDraw.Draw(c); y=top.height
-    d.text((pad,y+20),'いまの仕入れの画面',font=font(40,'Black'),fill=white)
-    y+=90; c.paste(sh,(sx,y))
+    top=I.open(D+fig).convert('RGB'); src=I.open(D+'src/shots/'+shot).convert('RGB')
+    K=2; Y0,Y1=194,258                                   # 画面（1024×576）でのサウナハットの行
+    left=src.crop((80,Y0,500,Y1)); right=src.crop((836,Y0,1008,Y0+54))
+    gap=20; strip=I.new('RGB',(left.width+gap+right.width,Y1-Y0),(44,36,30))
+    strip.paste(left,(0,0)); strip.paste(right,(left.width+gap,(strip.height-right.height)//2))
+    strip=strip.resize((strip.width*K,strip.height*K),I.NEAREST)
+    W=top.width; pad=56; sx=(W-strip.width)//2
+    c=I.new('RGB',(W,top.height+90+strip.height+70+2*64+20),bg); c.paste(top,(0,0)); d=ImageDraw.Draw(c)
+    y=top.height
+    d.text((pad,y+20),'いまの仕入れの画面（サウナハットの行）',font=font(40,'Black'),fill=white)
+    y+=90; c.paste(strip,(sx,y))
     def circle(cx,cy,n,r=26):
         d.ellipse((cx-r,cy-r,cx+r,cy+r),fill=acc); d.text((cx,cy),n,font=font(32,'Black'),fill=bg,anchor='mm')
-    for (x0,y0,x1,y1),n,_ in marks:
-        bx0,by0=sx+(x0-X0)*K,y+(y0-Y0)*K; bx1,by1=sx+(x1-X0)*K,y+(y1-Y0)*K
-        d.rounded_rectangle((bx0-6,by0-6,bx1+6,by1+6),radius=12,outline=acc,width=6)
-        if n: circle(bx0-2,by0-4,n)
-    y+=sh.height+40
-    for _,n,text in marks:
-        if not text: continue
-        circle(pad+26,y+26,n); d.text((pad+70,y+26),text,font=font(36,'Bold'),fill=white,anchor='lm'); y+=64
+    def box(x0,y0,x1,y1,n):   # 切り出した帯の中の座標（拡大前）
+        bx0,by0,bx1,by1=sx+x0*K,y+y0*K,sx+x1*K,y+y1*K
+        d.rounded_rectangle((bx0-6,by0-6,bx1+6,by1+6),radius=12,outline=acc,width=6); circle(bx0-2,by0-6,n)
+    box(left.width+gap+2,(Y1-Y0-54)//2+2,left.width+gap+right.width-4,(Y1-Y0+54)//2-6,'1')   # 毎月の発注のボタン
+    box(204,32,418,62,'2')                                             # 来月 480個
+    y+=strip.height+50
+    for n,text in (('1','毎月の発注。「需要の80%・需要どおり・需要120%」から選ぶ'),
+                   ('2','在庫が残っていても、来月はこの数が届く')):
+        circle(pad+26,y+26,n); d.text((pad+70,y+26),text,font=font(34,'Bold'),fill=white,anchor='lm'); y+=64
     c.save(D+fig); print(fig,c.size)
-goods_shot('fig-restock.png','89e22f9-manage_goods.png')
+goods_shot('fig-restock.png','89e22f9-goods.png')
 table('fig-tutorial.png','チュートリアルの白い枠のずれ',['','最初のやり方','変えたあと'],
       [['直し方','ずれを1つずつ直す','押せる所をしぼる'],
        ['確認','スクショ36枚','枠の外を150回ずつ押す'],
