@@ -1,5 +1,5 @@
 ---
-title: ボタンを消したら、ゲームが面白くなった
+title: ゲームが面白くならないとき、機能を足すのをやめて減らした話
 hashtags: [個人開発, ゲーム開発, ClaudeCode, サウナ, AIとやってみた]
 eyecatch: img/eyecatch.png
 price: 0
