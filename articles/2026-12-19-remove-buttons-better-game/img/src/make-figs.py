@@ -32,18 +32,32 @@ table('fig-restock.png','グッズの自動補充で試した3つの案',['案',
        ['届くまで1週間の罰を足す','後付け感が強い'],
        ['在庫があっても毎月かならず届く','量を読む悩みが残る']],
       [560,608],hi=lambda r,i:r==2,note='最後に残ったのは、いちばん単純な3つ目')
-# 3つの案の表の下に、いまのグッズの画面（ゲームの main 89e22f9 の説明書用の画面）を足す
-def append_shot(fig,shot,tag,label,crop):
+# 3つの案の表の下に、いまのグッズの画面（ゲームの main 89e22f9 の説明書用の画面）を、印をつけて足す
+def goods_shot(fig,shot):
     from PIL import Image as I
-    top=I.open(D+fig).convert('RGB'); sh=I.open(D+'src/shots/'+shot).convert('RGB').crop(crop)
-    W=top.width; pad=56; H=top.height+66+sh.height+40
+    top=I.open(D+fig).convert('RGB')
+    X0,Y0,X1,Y1,K=0,124,620,260,2          # 画面（1024×576）の切り抜きと、拡大の倍率（ドットがにじまないよう整数）
+    sh=I.open(D+'src/shots/'+shot).convert('RGB').crop((X0,Y0,X1,Y1))
+    sh=sh.resize((sh.width*K,sh.height*K),I.NEAREST)
+    marks=[((205,130,615,180),'1','仕入れる量は「少なめ・ふつう・大量」から選ぶ'),
+           ((84,226,180,258),None,None),((284,226,496,258),'2','在庫が残っていても、来月の分が届く')]
+    W=top.width; pad=56; sx=(W-sh.width)//2
+    H=top.height+90+sh.height+40+2*64+30
     c=I.new('RGB',(W,H),bg); c.paste(top,(0,0)); d=ImageDraw.Draw(c); y=top.height
-    tw=d.textlength(tag,font=font(30,'Black'))
-    d.rounded_rectangle((pad,y,pad+tw+32,y+50),radius=10,fill=acc)
-    d.text((pad+16,y+25),tag,font=font(30,'Black'),fill=bg,anchor='lm')
-    d.text((pad+tw+52,y+25),label,font=font(30,'Bold'),fill=white,anchor='lm')
-    c.paste(sh,((W-sh.width)//2,y+66)); c.save(D+fig); print(fig,c.size)
-append_shot('fig-restock.png','89e22f9-manage_goods.png','いま','毎月届く。来月の数は、買いたい人の数（需要）に合わせる',(0,60,1024,505))
+    d.text((pad,y+20),'いまの仕入れの画面',font=font(40,'Black'),fill=white)
+    y+=90; c.paste(sh,(sx,y))
+    def circle(cx,cy,n,r=26):
+        d.ellipse((cx-r,cy-r,cx+r,cy+r),fill=acc); d.text((cx,cy),n,font=font(32,'Black'),fill=bg,anchor='mm')
+    for (x0,y0,x1,y1),n,_ in marks:
+        bx0,by0=sx+(x0-X0)*K,y+(y0-Y0)*K; bx1,by1=sx+(x1-X0)*K,y+(y1-Y0)*K
+        d.rounded_rectangle((bx0-6,by0-6,bx1+6,by1+6),radius=12,outline=acc,width=6)
+        if n: circle(bx0-2,by0-4,n)
+    y+=sh.height+40
+    for _,n,text in marks:
+        if not text: continue
+        circle(pad+26,y+26,n); d.text((pad+70,y+26),text,font=font(36,'Bold'),fill=white,anchor='lm'); y+=64
+    c.save(D+fig); print(fig,c.size)
+goods_shot('fig-restock.png','89e22f9-manage_goods.png')
 table('fig-tutorial.png','チュートリアルの白い枠のずれ',['','最初のやり方','変えたあと'],
       [['直し方','ずれを1つずつ直す','押せる所をしぼる'],
        ['確認','スクショ36枚','枠の外を150回ずつ押す'],
