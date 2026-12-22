@@ -3,8 +3,8 @@ title: THE SAUNAのLINEスタンプを作りました
 hashtags: [個人開発, LINEスタンプ, ドット絵, サウナ, Claude]
 eyecatch: img/eyecatch.png
 price: 0
-status: draft
-url: 
+status: published
+url: https://note.com/ken_t_code/n/n6dd939f47cc1
 ---
 
 こんにちは。
