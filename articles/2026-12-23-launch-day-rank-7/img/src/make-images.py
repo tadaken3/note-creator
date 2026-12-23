@@ -37,16 +37,18 @@ ry=150+int(lst.height*(1592-430)/(1795-430))   # 7位の行は 923 幅で y=1592
 d.rounded_rectangle((pad*2+cw-6,ry,W-pad+6,150+lst.height-4),radius=16,outline=acc,width=6)
 im.save(D+'fig-rank.png'); print('fig-rank',im.size)
 
-# 見出し画像（1280×670）
+# 見出し画像（1280×670）: 右にランキングの画面（見出しから7位まで）、7位の行をかこむ
 W,H=1280,670
 im=Image.new('RGB',(W,H),bg); d=ImageDraw.Draw(im)
-r=L('rank-list-67.png').crop((0,int(400*1179/923*0.5),1179,int(400*1179/923)))  # 7位の行
-r=r.resize((640,int(r.height*640/r.width)))
-im.paste(r,(W-640-30,H-r.height-36))
-d.rounded_rectangle((W-640-36,H-r.height-42,W-24,H-30),radius=18,outline=acc,width=5)
-d.text((60,80),'個人開発のサウナ経営ゲームが',font=font(42,'Bold'),fill=white)
-d.text((52,150),'配信初日に',font=font(96,'Black'),fill=white)
-d.text((52,270),'ストアランキング',font=font(96,'Black'),fill=white)
-d.text((52,380),'7位',font=font(170,'Black'),fill=acc)
-d.text((60,615),'Ken.T ｜ THE SAUNA開発者',font=font(30,'Bold'),fill=white)
+r=L('rank-list-head.png')            # ranking.png の y=120〜1795（923 幅）。1〜7位と「トップダウンロード」「有料ゲーム」
+h=H-40; r=r.resize((int(r.width*h/r.height),h),Image.LANCZOS)
+x0=W-r.width-40; im.paste(r,(x0,20))
+s7=h/(1795-120)                      # 923 幅の座標を、貼った画像の高さに直す
+d.rounded_rectangle((x0-6,20+int((1592-120)*s7)-4,x0+r.width+6,20+h+4),radius=14,outline=acc,width=6)
+d.text((60,80),'個人開発のサウナ経営ゲームが',font=font(40,'Bold'),fill=white)
+d.text((52,150),'配信初日に',font=font(88,'Black'),fill=white)
+d.text((52,262),'ストア',font=font(88,'Black'),fill=white)
+d.text((52,374),'ランキング',font=font(88,'Black'),fill=white)
+d.text((520,330),'7位',font=font(150,'Black'),fill=acc)
+d.text((60,600),'Ken.T ｜ THE SAUNA開発者',font=font(30,'Bold'),fill=white)
 im.save(D+'eyecatch.png'); print('eyecatch',im.size)
