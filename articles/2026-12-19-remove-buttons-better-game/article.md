@@ -3,8 +3,8 @@ title: ゲームが面白くならないとき、機能を足すのをやめて�
 hashtags: [個人開発, ゲーム開発, ClaudeCode, サウナ, AIとやってみた]
 eyecatch: img/eyecatch.png
 price: 0
-status: draft
-url: 
+status: published
+url: https://note.com/ken_t_code/n/n6adf658aea67
 ---
 
 こんにちは。
