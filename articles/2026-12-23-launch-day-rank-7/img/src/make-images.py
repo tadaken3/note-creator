@@ -15,6 +15,13 @@ if len(sys.argv)>1:
     crop('appstore.jpg',(285,990,545,1210)).save(D+'src/rank-evening.png')          # 18:07
     crop('ranking.png',(0,430,923,1795)).save(D+'src/rank-list.png')                # 18:08 の1〜7位
     crop('ranking.png',(0,1395,923,1795)).save(D+'src/rank-list-67.png')
+    # Xの投稿: 投稿した人のアイコン・名前・ID と、カードの中の3人のアイコンをぼかしてから置く
+    from PIL import ImageFilter
+    x=Image.open(R+'/x-news.png').convert('RGB').crop((0,0,586,400))
+    for b in [(2,2,54,58),(54,8,500,40),(68,340,132,378)]:
+        r=x.crop(b); r=r.resize((max(1,r.width//10),max(1,r.height//10))).resize(r.size,Image.NEAREST).filter(ImageFilter.GaussianBlur(4))
+        x.paste(r,b[:2])
+    x.save(D+'src/x-news-blur.png')
 L=lambda f:Image.open(D+'src/'+f).convert('RGB')
 
 # 朝と夕方の順位と、夕方のランキングの一覧
@@ -36,6 +43,12 @@ im.paste(lst,(pad*2+cw,150))
 ry=150+int(lst.height*(1592-430)/(1795-430))   # 7位の行は 923 幅で y=1592 から
 d.rounded_rectangle((pad*2+cw-6,ry,W-pad+6,150+lst.height-4),radius=16,outline=acc,width=6)
 im.save(D+'fig-rank.png'); print('fig-rank',im.size)
+
+# Xの投稿（ぼかしたもの）に枠をつける
+x=L('x-news-blur.png'); x=x.resize((x.width*2,x.height*2),Image.LANCZOS)
+im=Image.new('RGB',(x.width+80,x.height+80),bg); im.paste(x,(40,40))
+ImageDraw.Draw(im).rounded_rectangle((30,30,x.width+50,x.height+50),radius=20,outline=acc,width=6)
+im.save(D+'fig-x-news.png'); print('fig-x-news',im.size)
 
 # 見出し画像（1280×670）: 右にランキングの画面（見出しから7位まで）、7位の行をかこむ
 W,H=1280,670
