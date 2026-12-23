@@ -3,8 +3,8 @@ title: 個人開発のサウナ経営ゲームが、配信初日にストアラ�
 hashtags: [個人開発, ゲーム開発, サウナ, アプリ, インディーゲーム]
 eyecatch: img/eyecatch.png
 price: 0
-status: draft
-url: 
+status: published
+url: https://note.com/ken_t_code/n/n8e2b1c712dd5
 ---
 
 こんにちは。
