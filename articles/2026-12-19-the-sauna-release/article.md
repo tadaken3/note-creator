@@ -3,8 +3,8 @@ title: サウナ好きのためのサウナ経営ゲーム「THE SAUNA」をリ�
 hashtags: [個人開発, ゲーム開発, サウナ, ClaudeCode, アプリ]
 eyecatch: img/eyecatch.png
 price: 0
-status: draft
-url: 
+status: published
+url: https://note.com/ken_t_code/n/na4d6cb05d753
 ---
 
 こんにちは。
