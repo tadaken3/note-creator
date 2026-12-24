@@ -1,0 +1,19 @@
+<!DOCTYPE html><html><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=DotGothic16&family=Noto+Sans+JP:wght@700&display=block" rel="stylesheet">
+<!-- 見出し画像（1280×670）。ゲーム画面の上に、ゲームと同じこげ茶のウィンドウを重ねてタイトルを載せる。node render.js で書き出す -->
+<style>body{margin:0}
+.w{width:1280px;height:670px;position:relative;overflow:hidden;font-family:'DotGothic16',sans-serif;background:#1d3461}
+.bg{position:absolute;inset:0;background:url(game-store.png) center/cover;image-rendering:pixelated;filter:brightness(.75)}
+.box{position:absolute;left:56px;right:56px;top:146px;border:7px solid #c9d4e4;border-radius:22px;background:rgba(42,35,29,.94);
+ padding:34px 48px 38px;box-shadow:0 12px 0 rgba(0,0,0,.35)}
+.tag{position:absolute;left:56px;top:62px;font-size:40px;padding:8px 22px;border-radius:6px;background:#9a4a2e;color:#fbe2cf}
+.l1{font-size:96px;line-height:1.15;color:#f3ece2}
+.l2{font-size:112px;line-height:1.15;color:#ffd25a}
+.up{color:#8fdc6a;font-size:96px}
+.by{position:absolute;left:56px;bottom:40px;font:700 30px 'Noto Sans JP';color:#fff;text-shadow:0 0 8px #000,0 0 8px #000}
+.next{position:absolute;right:40px;bottom:24px;font-size:44px;color:#ffd25a}</style></head><body><div class="w">
+<div class="bg"></div>
+<div class="tag">サウナの統計を調べたら</div>
+<div class="box"><div class="l1">サウナは5年で</div><div class="l2">1.6倍に増えていた</div><div class="next">▼</div></div>
+<div class="by">Ken.T ｜ THE SAUNA開発者</div>
+</div></body></html>
