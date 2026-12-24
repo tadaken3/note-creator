@@ -96,25 +96,73 @@ def bar_rows(items, vmax, label_w=190, val_w=200, extra_w=0, rh=74, sel=()):
     s.append('</svg>')
     return ''.join(s)
 
+def line_chart(xs, ys, ymin, ymax, step, xlabels, hi=(), tags=(), unit=lambda v: fmt(v), ch=440, R=60, color=None, extra=()):
+    """ゲームの色の折れ線。点はドットの四角、下はしま模様で塗る。tags = [(x, y, dx, dy, html)]"""
+    color = color or GOLD
+    cw = CW - 84; L, T = 110, 64
+    X = lambda v: L + 44 + (v - xs[0]) / (xs[-1] - xs[0]) * (cw - L - R - 44)
+    Yv = lambda v: T + ch - (v - ymin) / (ymax - ymin) * ch
+    s = [f'<svg width="{cw}" height="{T+ch+70}"><defs><pattern id="scan" width="8" height="8" patternUnits="userSpaceOnUse">'
+         f'<rect width="8" height="4" fill="{color}" fill-opacity=".22"/></pattern></defs>']
+    g = ymin
+    while g <= ymax:
+        s.append(f'<rect x="{L}" y="{Yv(g)-1}" width="{cw-L-R+30}" height="2" fill="{"#6a5c4e" if g == ymin else "#40362d"}"/>')
+        s.append(f'<text x="{L-18}" y="{Yv(g)+11}" fill="{DIM}" font-size="30" text-anchor="end">{unit(g)}</text>')
+        g += step
+    for xv, lab in xlabels:
+        s.append(f'<text x="{X(xv)}" y="{T+ch+54}" fill="{TEXT if xv in hi else DIM}" font-size="32" text-anchor="middle">{lab}</text>')
+    for eys, ec in extra:
+        ep = ' '.join(f'{X(x):.0f},{Yv(y):.0f}' for x, y in zip(xs, eys))
+        s.append(f'<polyline points="{ep}" fill="none" stroke="#000" stroke-opacity=".4" stroke-width="12" transform="translate(0,6)"/>')
+        s.append(f'<polyline points="{ep}" fill="none" stroke="{ec}" stroke-width="10" stroke-linejoin="round"/>')
+        for x, y in zip(xs, eys):
+            if x in hi:
+                s.append(f'<rect x="{X(x)-17}" y="{Yv(y)-17}" width="34" height="34" fill="{ec}" stroke="#fff" stroke-width="5"/>')
+            else:
+                s.append(f'<rect x="{X(x)-9}" y="{Yv(y)-9}" width="18" height="18" fill="{ec}" stroke="{PANEL}" stroke-width="4"/>')
+    pts = ' '.join(f'{X(x):.0f},{Yv(y):.0f}' for x, y in zip(xs, ys))
+    s.append(f'<polygon points="{X(xs[0]):.0f},{Yv(ymin):.0f} {pts} {X(xs[-1]):.0f},{Yv(ymin):.0f}" fill="url(#scan)"/>')
+    s.append(f'<polyline points="{pts}" fill="none" stroke="#000" stroke-opacity=".4" stroke-width="12" transform="translate(0,6)"/>')
+    s.append(f'<polyline points="{pts}" fill="none" stroke="{color}" stroke-width="10" stroke-linejoin="round"/>')
+    for x, y in zip(xs, ys):
+        if x in hi:
+            s.append(f'<rect x="{X(x)-17}" y="{Yv(y)-17}" width="34" height="34" fill="{color}" stroke="#fff" stroke-width="5"/>')
+        else:
+            s.append(f'<rect x="{X(x)-9}" y="{Yv(y)-9}" width="18" height="18" fill="{color}" stroke="{PANEL}" stroke-width="4"/>')
+    s.append('</svg>')
+    t = ''.join(f'<div style="position:absolute;left:{X(x)+dx:.0f}px;top:{Yv(y)+dy:.0f}px">{html}</div>' for x, y, dx, dy, html in tags)
+    return f'<div style="position:relative">{"".join(s)}{t}</div>'
+
 figs = {}
 
 # 01 「サウナ風呂」の施設（年ごとのバー）
 b = [r for r in rows('mhlw_public_baths_by_type.csv') if int(r['年度']) >= 2020]
 bx = [int(r['年度']) for r in b]; sv = [int(r['私営 サウナ風呂']) for r in b]
-items = [(f'{y}年度', v, fmt(v), y in (2020, 2025), (f'+{v-sv[0]:,}' if v > sv[0] else '', GREEN)) for y, v in zip(bx, sv)]
-inner = (f'<div style="display:flex;justify-content:space-between;font-size:32px;color:{DIM};margin:0 0 8px 22px"><span>各年度末の施設数</span><span>2020年度から</span></div>'
-         + bar_rows(items, 2400, label_w=200, val_w=150, extra_w=130, rh=72, sel=('2025年度',)))
+inner = line_chart(bx, sv, 1000, 2400, 200, [(y, f'{y}年度') for y in bx], hi=(2020, 2025),
+    tags=[(2020, sv[0], 34, 6, tag(f'{fmt(sv[0])}', 'wait')),
+          (2025, sv[-1], -150, -96, tag(f'{fmt(sv[-1])}', 'goal')),
+])
 figs['fig1-sauna-buro'] = page('01', '「サウナ風呂」の施設は<br>5年で<em>1.6倍</em>に増えた',
     win([f'{MOON}<span>2020→2025年度</span>', f'<span>サウナ風呂 <span class="g big">{fmt(sv[-1])}</span></span>', f'<span class="gr big">1.6倍▲</span>'],
         inner, f'<span class="btn on">47都道府県</span><span style="color:{GREEN}">すべての都道府県で増えた</span>'),
     '公衆浴場の許可の区分が「サウナ風呂」の施設の数（各年度末）。スーパー銭湯などは別の区分のため、サウナのある施設の全数ではない。出典：厚生労働省「衛生行政報告例」')
+
+# 02 銭湯（青の折れ線）
+bb = [r for r in rows('mhlw_public_baths_by_type.csv') if int(r['年度']) >= 2010]
+bbx = [int(r['年度']) for r in bb]; bse = [int(r['一般公衆浴場（銭湯）']) for r in bb]
+inner = (f'<div style="font-size:32px;color:{DIM};margin:0 0 0 22px">各年度末の銭湯の数</div>'
+         + line_chart(bbx, bse, 0, 6000, 1000, [(y, str(y)) for y in (2010, 2015, 2020, 2025)], hi=(2010, 2025), color=COLD, ch=420,
+            tags=[(2010, bse[0], 30, -76, tag(f'{fmt(bse[0])}', 'cold')), (2025, bse[-1], -150, -96, tag(f'{fmt(bse[-1])}', 'cold'))]))
+figs['fig1b-sento'] = page('05', '街の<em>銭湯</em>は<br>2025年度で2,614',
+    win([f'{MOON}<span>2010→2025年度</span>', f'<span>銭湯 <span class="big" style="color:{COLD}">{fmt(bse[0])}→{fmt(bse[-1])}</span></span>'], inner),
+    '一般公衆浴場（銭湯）の数（各年度末）。2010年度は宮城・福島の一部を含まない。出典：厚生労働省「衛生行政報告例」')
 
 # 02 増えた都道府県（上位5）
 up = [('東京都', 111, 211), ('長野県', 63, None), ('愛知県', 46, None), ('青森県', 43, 42), ('静岡県', 36, None)]
 items = [(f'{i+1}位 {n}', d, f'+{d}', i == 0, (f'{b0}→{b0+d}' if b0 else '', TEXT)) for i, (n, d, b0) in enumerate(up)]
 inner = (f'<div style="font-size:32px;color:{DIM};margin:0 0 8px 22px">2020年度から2025年度に増えた「サウナ風呂」の数</div>'
          + bar_rows(items, 125, label_w=280, val_w=140, extra_w=170, rh=78, sel=('1位 東京都',)))
-figs['fig2-prefecture-growth'] = page('02', 'いちばん増えたのは<br><em>東京都</em>の+111',
+figs['fig2-prefecture-growth'] = page('03', 'いちばん増えたのは<br><em>東京都</em>の+111',
     win([f'{STAR}<span>増えた数ランキング</span>', f'<span>東京都 <span class="g big">211→322</span></span>', f'<span class="gr big">+111▲</span>'],
         inner, f'<span class="btn on">青森県</span><span style="color:{GREEN}">42→85で、5年で2倍</span>'),
     '許可の区分が「サウナ風呂」の施設の数（各年度末）。出典：厚生労働省「衛生行政報告例」')
@@ -122,10 +170,11 @@ figs['fig2-prefecture-growth'] = page('02', 'いちばん増えたのは<br><em>
 # 03 新規の許可
 pb = [r for r in rows('mhlw_public_baths_by_type.csv') if int(r['年度']) >= 2020]
 px = [int(r['年度']) for r in pb]; pp = [int(r['営業許可件数（年度中）']) for r in pb]
-items = [(f'{y}年度', v, fmt(v), y == 2023, ('', TEXT)) for y, v in zip(px, pp)]
-inner = (f'<div style="font-size:32px;color:{DIM};margin:0 0 8px 22px">その年度に新しく営業の許可を受けた公衆浴場</div>'
-         + bar_rows(items, 1150, label_w=200, val_w=150, rh=76, sel=('2023年度',)))
-figs['fig3-permits'] = page('03', '新しく開く浴場は<br>2020年度から<em>1.6倍</em>に',
+j23 = px.index(2023)
+inner = (f'<div style="font-size:32px;color:{DIM};margin:0 0 0 22px">その年度に新しく営業の許可を受けた公衆浴場（件）</div>'
+         + line_chart(px, pp, 400, 1200, 200, [(y, f'{y}年度') for y in px], hi=(2020, 2023),
+            tags=[(2020, pp[0], 34, 6, tag(f'{pp[0]}', 'wait')), (2023, pp[j23], -80, -96, tag(fmt(pp[j23]), 'goal'))]))
+figs['fig3-permits'] = page('02', '新しく開く浴場は<br>2020年度から<em>1.6倍</em>に',
     win([f'{MOON}<span>2020→2023年度</span>', f'<span>新規の許可 <span class="g big">651→1,033</span></span>', f'<span class="gr big">1.6倍▲</span>'],
         inner, f'<span class="btn">2024年度から</span><span style="color:{GOLD}">880件台。2020年度より多いまま</span>'),
     '公衆浴場全体（銭湯、サウナ、スーパー銭湯などを含む）の年度中の件数で、サウナだけの数ではない。出典：厚生労働省「衛生行政報告例」')
@@ -146,10 +195,11 @@ figs['fig4-prefecture'] = page('04', '人口あたりのサウナは<br><em>山�
 
 # 05 フィンランド
 fi = [r for r in rows('statfi_dwellings_with_sauna.csv') if r['年'] != '2018']
-items = [(f'{r["年"]}年', float(r['割合 %']), f'{float(r["割合 %"]):.1f}%', r['年'] == '2019', None) for r in fi]
-inner = (f'<div style="font-size:32px;color:{DIM};margin:0 0 8px 22px">住戸のうちサウナ付きの割合（バーの端が100%）</div>'
-         + bar_rows(items, 100, label_w=190, val_w=170, rh=76, sel=('2019年',)))
-figs['fig5-finland'] = page('05', 'フィンランドでは<br>住まいの<em>半分以上</em>にサウナ',
+fx = [int(r['年']) for r in fi]; fv = [float(r['割合 %']) for r in fi]
+inner = (f'<div style="font-size:32px;color:{DIM};margin:0 0 0 22px">住戸のうちサウナ付きの割合</div>'
+         + line_chart(fx, fv, 0, 60, 20, [(y, f'{y}年') for y in fx], hi=(1980, 2019), unit=lambda v: f'{v:.0f}%',
+            tags=[(1980, fv[0], 34, 6, tag(f'{fv[0]:.1f}%', 'wait')), (2019, fv[-1], -170, -100, tag(f'{fv[-1]:.1f}%', 'goal'))]))
+figs['fig5-finland'] = page('06', 'フィンランドでは<br>住まいの<em>半分以上</em>にサウナ',
     win([f'{MOON}<span>フィンランド</span>', f'<span>サウナ付きの住戸 <span class="g big">54.8%</span></span>'],
         inner, f'<span class="btn">2019年</span><span style="color:{GOLD}">3,075,628戸のうち 1,686,213戸</span>'),
     '別荘を除く。出典：Statistics Finland「Dwelling stock and amenities 1960–2019」。別荘や公衆サウナを含めた総数は約330万とされる（thisisFINLAND）')
@@ -169,7 +219,7 @@ css = f'''<style>.cs{{display:grid;grid-template-columns:repeat(3,1fr);gap:26px;
 .st{{margin-top:6px;padding-top:18px;border-top:2px solid rgba(255,255,255,.3);width:100%}}
 .st b{{display:block;font-weight:400;font-size:46px;color:{GOLD};line-height:1.25}}
 .st span{{font:700 24px 'Noto Sans JP';color:#e6ecf5}}</style>'''
-figs['fig-places'] = page('06', '「THE SAUNA」の3つの場所を<br><em>現実の統計</em>と比べる', css + f'<div class="cs">{cs}</div>',
+figs['fig-places'] = page('07', '「THE SAUNA」の3つの場所を<br><em>現実の統計</em>と比べる', css + f'<div class="cs">{cs}</div>',
     '出典：厚生労働省「衛生行政報告例」、サウナイキタイ（2026年12月20日取得）、総務省「人口推計」')
 
 for k, html in figs.items():
