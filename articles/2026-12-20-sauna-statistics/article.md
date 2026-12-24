@@ -69,7 +69,7 @@ THE SAUNAは、サウナを開いて施設や料金を整え「ムシュラン�
 
 THE SAUNAは、12月23日にApp Storeで配信しました。
 
-https://the-sauna.app/
+https://apps.apple.com/jp/app/id6840727844
 
 統計で見た現実のサウナと比べながら、**自分のサウナを5年間育てて**みてください。よかったら、遊んでみてくださいな。
 
