@@ -66,7 +66,7 @@ page('fig-flow', '''.s{display:flex;align-items:center;gap:34px;background:#1a2f
 .a{text-align:center;color:#ffd25a;font-size:30px;line-height:1;padding:9px 0}''',
  '<h1>Pyxelのゲームが<em>iPhoneアプリ</em>になるまで</h1>'+'<div class="a">▼</div>'.join(f'<div class="s"><div class="n">{i}</div><div class="t">{t}</div><div class="d">{d}</div></div>' for i, (t, d) in enumerate(steps, 1)))
 
-rows = [('通信', '起動のたびに、必要な<br>ファイルを外から読む', '全部アプリの中に<br>入れておく'), ('セーブ', '読み込み直すと<br>消える', '端末に保存して<br>控えも作る'), ('音', 'アプリに戻ると<br>止まることがある', 'タップしたときに<br>鳴らし直す')]
+rows = [('通信', '起動のときに、必要な<br>ファイルを外から読む', '全部アプリの中に<br>入れておく'), ('セーブ', '読み込み直すと<br>消える', '端末に保存して<br>控えも作る'), ('音', 'アプリに戻ると<br>止まることがある', 'タップしたときに<br>鳴らし直す')]
 page('fig-three', '''table{width:100%;border-collapse:collapse;background:#1a2f57}td,th{border:3px solid rgba(255,255,255,.75);padding:26px 28px;text-align:left;font-size:36px;line-height:1.45;font-weight:700}
 th{font-size:32px;background:#10203f;color:#b9c6dc}td:first-child{font:400 52px 'DotGothic16';color:#f6c08a;white-space:nowrap}td:last-child{color:#ffd25a}''',
  '<h1>そのままだと困ること<em>3つ</em></h1><table><tr><th></th><th>そのままだと</th><th>やったこと</th></tr>'+''.join('<tr>'+''.join(f'<td>{c}</td>' for c in r)+'</tr>' for r in rows)+'</table>')
