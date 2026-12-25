@@ -102,7 +102,8 @@ def main(argv):
             hits.append(f'{i}: 脚注。note に無いので、括弧か地の文で書く')
         if re.search(r'<(?!https?:)[a-zA-Z/][^>]*>', s):
             hits.append(f'{i}: HTML タグ。note へ貼ると文字のまま出る')
-        if re.search(r'(?<!\!)\[[^\]]+\]\(https?://[^)]+\)', s):
+        # THE SAUNA の公式サイトへのテキストリンクは、SKILL.md の決まりで入れるので注意を出さない
+        if re.search(r'(?<!\!)\[[^\]]+\]\(https?://(?!the-sauna\.app)[^)]+\)', s):
             notes.append(f'{i}: 文中のリンク。カードにしたいなら URL だけの行にする')
         if re.match(r'\|\s*:?-{3,}', s):
             notes.append(f'{i}: Markdown の表。note には表が無く、貼ると記号のまま出るので、画像にして貼る')
