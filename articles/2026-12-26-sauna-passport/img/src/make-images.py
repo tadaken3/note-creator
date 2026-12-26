@@ -24,10 +24,29 @@ x0=int((g.width-AW)*0.45); y0=int((g.height-H)*0.6)
 im=Image.new('RGB',(W,H),yel); im.paste(g.crop((x0,y0,x0+AW,y0+H)),(W-AW,0))
 d=ImageDraw.Draw(im)
 d.polygon([(W-AW,0),(W-AW+80,0),(W-AW,H)],fill=yel)
-p=cover.crop((249,14,520,408)); p=p.resize((int(p.width*1.42),int(p.height*1.42)),Image.LANCZOS)
-im.paste(p,(W-p.width-50,55))
+from collections import deque
+def cut(box):  # ページの地の色を抜いて、いちばん大きいかたまり（ステッカー）だけ残す
+    c=a.crop(box); w,h=c.size; px=c.load(); bg=(255,246,232)
+    ok=[[max(abs(px[x,y][i]-bg[i]) for i in range(3))>8 for x in range(w)] for y in range(h)]
+    best=[]; seen=set()
+    for y in range(h):
+        for x in range(w):
+            if ok[y][x] and (x,y) not in seen:
+                q=deque([(x,y)]); seen.add((x,y)); comp=[]
+                while q:
+                    u,v=q.popleft(); comp.append((u,v))
+                    for n in ((u+1,v),(u-1,v),(u,v+1),(u,v-1)):
+                        if 0<=n[0]<w and 0<=n[1]<h and ok[n[1]][n[0]] and n not in seen: seen.add(n); q.append(n)
+                if len(comp)>len(best): best=comp
+    m=Image.new('L',(w,h),0); mp=m.load()
+    for q in best: mp[q]=255
+    c=c.convert('RGBA'); c.putalpha(m); return c.crop(m.getbbox())
+def put(st,wid,ang,pos):
+    st=st.resize((wid,int(st.height*wid/st.width)),Image.LANCZOS).rotate(ang,expand=True,resample=Image.BICUBIC)
+    im.paste(st,pos,st)
+put(cut((330,385,674,640)),430,-6,(815,335)); put(cut((60,330,330,638)),330,7,(735,20))
 d.text((50,40),'サウナ経営ゲームに',font=font(52),fill=navy)
-d.text((44,130),'サウナ',font=font(190),fill=navy)
-d.text((44,355),'パスポート',font=font(116),fill=red)
-d.text((50,560),'全国のステッカーを集める',font=font(46),fill=navy)
+d.text((44,150),'ステッカー',font=font(118),fill=navy)
+d.text((40,290),'集め',font=font(230),fill=red)
+d.text((50,582),'ガチャで集める全国のサウナ',font=font(42),fill=navy)
 im.save(D+'eyecatch.png')
