@@ -16,12 +16,13 @@ const b=css+`
 <div class="t" style="left:54px;top:592px;font-size:32px;letter-spacing:0">Ken.T ｜ THE SAUNA開発者</div>
 <div style="position:absolute;left:48px;right:48px;top:496px;display:flex;border-radius:12px;overflow:hidden">${months}</div>
 ${p(x+'shun.jpg',48,214,270,250,0)}${p(x+'ikitai.jpg',342,214,270,250,0)}${p(x+'book.jpg',636,214,180,250,0)}${p('game.png',840,214,392,250,0,'52% 60%')}`;
-const n=(l,num,unit,lab)=>`<div class="t" style="left:${l}px;top:404px;font-size:36px;letter-spacing:0">${lab}</div><div class="t" style="left:${l}px;top:440px;font-size:132px;color:#e23b2e">${num}<span style="font-size:60px;color:#111a36">${unit}</span></div>`;
+const n=(l,num,unit,lab)=>`<div class="t" style="left:${l}px;top:396px;font-size:32px;letter-spacing:0">${lab}</div><div class="t" style="left:${l}px;top:428px;font-size:132px;color:#e23b2e">${num}<span style="font-size:60px;color:#111a36">${unit}</span></div>`;
 const c=css+`
 <div class="t" style="left:48px;top:36px;font-size:180px;color:#e23b2e">2026</div>
 <div class="t" style="left:52px;top:236px;font-size:116px">ふりかえり</div>
-${n(54,'5','本','リリース')}${n(236,'42','本','note')}${n(496,'7','位','初日ランキング')}
-<div class="t" style="left:54px;top:610px;font-size:30px;letter-spacing:0">Ken.T ｜ THE SAUNA開発者</div>
+${n(54,'5','本','リリース')}${n(290,'42','本','note')}${n(526,'7','位','初日ランキング')}
+<div class="t" style="left:54px;top:572px;font-size:20px;letter-spacing:0">新作・大型リニューアル</div>
+<div class="t" style="left:54px;top:614px;font-size:30px;letter-spacing:0">Ken.T ｜ THE SAUNA開発者</div>
 ${p(x+'shun.jpg',650,22,180,180,-4)}${p(x+'zen.jpg',838,16,210,150,2)}${p(x+'yt2.jpg',1034,24,226,172,4)}${p(x+'ikitai.jpg',742,178,254,222,3)}${p(x+'book.jpg',1010,196,232,330,4)}${p('game.png',768,404,336,240,-3,'52% 60%')}
 <div class="t" style="left:1104px;top:520px;font-size:38px;letter-spacing:0;background:#e23b2e;color:#fff;padding:8px 14px;border:5px solid #fff;border-radius:10px;transform:rotate(4deg)">執筆中</div>`;
 (async()=>{const f=path.join(__dirname,'e.html');fs.writeFileSync(f,({a,b,c})[kind]);const br=await chromium.launch(),g=await br.newPage({viewport:{width:1280,height:670}});await g.goto('file://'+f);await g.evaluate(()=>document.fonts.ready);await g.screenshot({path:out});await br.close();fs.unlinkSync(f)})()
