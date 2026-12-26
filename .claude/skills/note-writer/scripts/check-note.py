@@ -44,6 +44,11 @@ def main(argv):
             fm[k.strip()] = v.strip()
         body, offset = text[m.end():], m.group(0).count('\n')
 
+    # 年間のまとめ（front matter に length: long）は、本人の合意のうえで長くしてよい
+    if fm.get('length') == 'long':
+        o['--max'] = max(o['--max'], 5000)
+        o['--h2-max'] = max(o['--h2-max'], 9)
+
     title = fm.get('title', '').strip('"\'')
     if not title:
         hits.append('front matter: title が空')
