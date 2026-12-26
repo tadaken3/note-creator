@@ -22,5 +22,6 @@ const c=css+`
 <div class="t" style="left:52px;top:236px;font-size:116px">ふりかえり</div>
 ${n(54,'3','本','新作')}${n(236,'42','本','note')}${n(496,'7','位','初日ランキング')}
 <div class="t" style="left:54px;top:610px;font-size:30px;letter-spacing:0">Ken.T ｜ THE SAUNA開発者</div>
-${p(x+'shun.jpg',700,28,220,200,-4)}${p(x+'ikitai.jpg',960,24,280,240,4)}${p(x+'book.jpg',1060,268,190,266,5)}${p('game.png',780,250,350,330,-3,'52% 60%')}`;
+${p(x+'shun.jpg',650,22,180,180,-4)}${p(x+'zen.jpg',838,16,210,150,2)}${p(x+'yt2.jpg',1034,24,226,172,4)}${p(x+'ikitai.jpg',742,178,254,222,3)}${p(x+'book.jpg',1010,196,232,330,4)}${p('game.png',768,404,336,240,-3,'52% 60%')}
+<div class="t" style="left:1104px;top:520px;font-size:38px;letter-spacing:0;background:#e23b2e;color:#fff;padding:8px 14px;border:5px solid #fff;border-radius:10px;transform:rotate(4deg)">執筆中</div>`;
 (async()=>{const f=path.join(__dirname,'e.html');fs.writeFileSync(f,({a,b,c})[kind]);const br=await chromium.launch(),g=await br.newPage({viewport:{width:1280,height:670}});await g.goto('file://'+f);await g.evaluate(()=>document.fonts.ready);await g.screenshot({path:out});await br.close();fs.unlinkSync(f)})()
