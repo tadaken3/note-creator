@@ -13,10 +13,10 @@ const N=[
  ['12.23','THE SAUNA リリース<br>初日 有料ストラテジー7位','#9b9bff','sauna.jpg',290,145,12,23,1722,1],
  ['12.26','THE SAUNA 1.1<br>ステッカー集め','#e6bcff','stickers.jpg',250,131,12,26,1740,1],
  ['9月','仕事で<br>ラスベガスへ','#cfd6e8','vegas.jpg',210,137,9,17,1190,0]];
-// サ活の件数は sauna-entry-book の parts/data/sauna-ikitai-2026-12-07-verified.csv（63件、最新は12/5）
+// サ活の回数と施設数は、サウナイキタイの2026年まとめ画面（本人提供、2026-12-26）
 const Y=620;
 const pic=(k,w,h)=>k=='cli'?`<div class="pic cli" style="width:${w}px;height:${h}px"><i>$</i> appc<span></span><small>App Store Connect の<br>データを取る CLI</small></div>`
- :k=='count'?`<div class="pic cnt" style="width:${w}px;height:${h}px"><small>サ活（12/5時点）</small><b>63<em>件</em></b></div>`
+ :k=='count'?`<div class="pic cnt" style="width:${w}px;height:${h}px"><small>2026年のサ活</small><b>65<em>回</em></b><small>26施設</small></div>`
  :`<img class="pic" src="${k}" style="width:${w}px;height:${h}px">`;
 const X0=90,M=145,DIM=[31,28,31,30,31,30,31,31,30,31,30,31];
 const px=(m,d)=>X0+M*(m-1+(d-1)/DIM[m-1]);
@@ -39,7 +39,7 @@ svg{position:absolute;inset:0}.axis{position:absolute;left:${X0}px;width:${M*12}
 .d{font-size:28px;line-height:1;padding:9px 13px 10px;border-radius:10px}p{font-size:24px;line-height:1.35;text-align:center;white-space:nowrap}
 .pic{object-fit:cover;border-radius:14px;box-shadow:0 2px 10px #1b2a4a26}
 .cli{background:#1b1f2a;color:#fff;padding:20px 22px;font-size:28px}.cli i{color:#7ee787;font-style:normal}.cli span{display:inline-block;width:13px;height:26px;background:#fff;margin-left:8px;vertical-align:-4px}.cli small{display:block;font-size:17px;font-weight:500;line-height:1.4;color:#c7cddb;margin-top:6px}
-.cnt{background:#fff;text-align:center;padding-top:14px}.cnt small{font-size:19px;display:block}.cnt b{font-size:64px;line-height:1.1;color:#e2574c}.cnt em{font-size:28px;font-style:normal}
+.cnt{background:#fff;text-align:center;padding-top:10px}.cnt small{font-size:19px;display:block}.cnt b{display:block;font-size:58px;line-height:1.05;color:#e2574c}.cnt em{font-size:28px;font-style:normal}
 </style><h1>2026年 Ken.T まとめ</h1><h2>- Solo Developer History -</h2><div class="axis"></div>${months}<svg width="1920" height="1080">${svg}</svg>${items}</html>`;
 (async()=>{const f=path.join(__dirname,'timeline.html');fs.writeFileSync(f,html);
 const b=await chromium.launch();const p=await b.newPage({viewport:{width:1920,height:1080},deviceScaleFactor:2});await p.goto('file://'+f);await p.evaluate(()=>document.fonts.ready);
