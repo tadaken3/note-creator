@@ -7,12 +7,15 @@ const N=[
  ['2.9','Your Time 1.3<br>未来年表を追加','#aee35f','mirai.jpg',250,131,2,9,500,0],
  ['2.21','appc リリース<br>（CLI・OSS）','#ffd166','cli',250,131,2,21,500,0],
  ['6月','Your Timeと買い物メモが<br>Siri対応','#ffa97a','siri.jpg',210,145,6,15.5,0,0],
- ['6月〜','サウナに<br>本格的にハマる','#ff8f8f','ikitai.jpg',208,180,6,1,1000,0],
+ ['6月〜','サウナに<br>本格的にハマる','#ff8f8f','ikitai.jpg',208,180,6,1,840,0],
  ['12.15','Your Time 2.0<br>UI刷新','#ffb8e0','yt2.jpg',205,148,12,15,1440,0],
- ['12.22','LINEスタンプ<br>「サウナーの毎日」','#a5c8ff','stamps.jpg',235,140,12,22,1385,0],
+ ['12.22','LINEスタンプ<br>「サウナーの毎日」','#a5c8ff','stamps.jpg',235,140,12,22,1450,0],
  ['12.23','THE SAUNA リリース<br>初日 有料ストラテジー7位','#9b9bff','sauna.jpg',290,145,12,23,1722,1],
  ['12.26','THE SAUNA 1.1<br>ステッカー集め','#e6bcff','stickers.jpg',250,131,12,26,1740,1],
- ['9月','仕事で<br>ラスベガスへ','#cfd6e8','vegas.jpg',210,137,9,17,1190,0]];
+ ['9月','仕事で<br>ラスベガスへ','#cfd6e8','vegas.jpg',210,137,9,17,1190,0],
+ ['10〜11月','「サウナ駆動開発」を執筆<br>（来年出す予定）','#e08bd6','book.jpg',127,180,10,1,1120,0]];
+// 期間のある項目は、点ではなく帯で描く [開始, 終了, 段, 帯から線が出るx]
+const BAR={'6月〜':[6,13,0,840],'10〜11月':[10,12,1,1412]};
 // ikitai.jpg は、サウナイキタイの2026年まとめ画面（本人提供、2026-12-26）の切り抜き
 const Y=620;
 const pic=(k,w,h)=>k=='cli'?`<div class="pic cli" style="width:${w}px;height:${h}px"><i>$</i> appc<span></span><small>App Store Connect の<br>データを取る CLI</small></div>`
@@ -21,9 +24,9 @@ const X0=90,M=145,DIM=[31,28,31,30,31,30,31,31,30,31,30,31];
 const px=(m,d)=>X0+M*(m-1+(d-1)/DIM[m-1]);
 const E=24; // 月の帯の半分の高さ
 let svg='';
-const items=N.map(([d,t,c,k,w,h,m,day,cx,lv],i)=>{const top=i%2==0,sauna=d=='6月〜';
- const x=sauna?cx:px(m,day),card=cx||x,s=top?-1:1,e=Y+s*E,bend=Y+s*(lv?92:72),end=Y+s*112;
- if(sauna){const a=px(6,1),b=X0+M*12;svg+=`<rect x="${a}" y="${e+10}" width="${b-a}" height="16" rx="8" fill="${c}"/><path d="M${x} ${e+18}V${end}" stroke="${c}" stroke-width="4"/>`}
+const items=N.map(([d,t,c,k,w,h,m,day,cx,lv],i)=>{const top=i%2==0,bar=BAR[d];
+ const x=bar?bar[3]:px(m,day),card=cx||x,s=top?-1:1,e=Y+s*E,bend=Y+s*(top?(lv?92:72):(lv?98:80)),end=Y+s*112;
+ if(bar){const a=X0+M*(bar[0]-1),b=X0+M*(bar[1]-1),y=e+9+bar[2]*16;svg+=`<rect x="${a}" y="${y}" width="${b-a}" height="12" rx="6" fill="${c}"/><path d="M${x} ${y+6}V${bend}H${card}V${end}" fill="none" stroke="${c}" stroke-width="4" stroke-linejoin="round"/>`}
  else svg+=`<path d="M${x} ${e}V${bend}H${card}V${end}" fill="none" stroke="${c}" stroke-width="4" stroke-linejoin="round"/><circle cx="${x}" cy="${e}" r="9" fill="${c}" stroke="#f4f9ff" stroke-width="3"/>`;
  return `<div class="col" style="left:${card-180}px;${top?`bottom:${1080-Y+110}px`:`top:${Y+110}px`}">
  ${top?`<p>${t}</p>${pic(k,w,h)}<span class="d" style="background:${c}">${d}</span>`:`<span class="d" style="background:${c}">${d}</span><p>${t}</p>${pic(k,w,h)}`}</div>`}).join('');
