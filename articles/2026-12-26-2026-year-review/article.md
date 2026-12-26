@@ -38,7 +38,7 @@ Ken.Tです。
 
 https://note.com/ken_t_code/n/nca7f2a17408d
 
-12月にはタスク管理のLinearも入れました。3つのAIエージェントが同じ画面の中で、作業とレビューを引き継いでいます（[初日の様子はこちら](https://note.com/ken_t_code/n/ne502dc17a557)）。
+12月にはタスク管理の[Linear](https://note.com/ken_t_code/n/ne502dc17a557)も入れました。いまは3つのAIエージェントが、同じイシューの中で作業とレビューを引き継いでいます。
 
 ## 6月から忙しくなってサウナに通った
 
