@@ -1,10 +1,10 @@
 ---
 title: サウナ経営ゲームに、全国のサウナのステッカー集めを追加しました
-hashtags: [個人開発, ゲーム開発, サウナ, アプリ, インディーゲーム]
+hashtags: [個人開発, サウナ, インディーゲーム, ガチャ, the_Sauna, サウナステッカー]
 eyecatch: img/eyecatch.png
 price: 0
-status: draft
-url: 
+status: published
+url: https://note.com/ken_t_code/n/nd8635da16209
 ---
 
 こんにちは。
@@ -14,7 +14,7 @@ Ken.Tです。
 
 このnoteでは、追加した理由と遊び方を書いてみます。
 
-![ステッカーのページ。まだ取っていないところは「?」になっている（App Storeの紹介画像より）](img/fig-stickers.png)
+![ステッカーのページ。まだ取っていないところは「?」になっている](img/fig-stickers.png)
 
 ## ウェルビー福岡のサウナで思いついた
 
@@ -46,7 +46,7 @@ THE SAUNAはサウナを開いて施設や料金を整え「ムシュラン」�
 
 Instagramの動画でも紹介しています。
 
-https://www.instagram.com/share/Fr5z2rcTg
+https://www.instagram.com/reel/DhYvefrs581/
 
 ちなみに、これまでに取ったハットも使えます。すでに遊んでくれている方は、タイトル画面の左にあるパスポートを開いてみてください。
 
@@ -70,7 +70,7 @@ https://www.instagram.com/share/Fr5z2rcTg
 
 もうひとつ、野望があります。いまゲームに出てくるのは架空のお店のステッカーですが、いつか有名なサウナ施設とコラボして、**本物のステッカーもゲームに登場**させたいです。
 
-サウナ経営者の皆様、ご連絡お待ちしています！noteのメッセージでも、Instagram（@the_sauna_game）のDMでも大丈夫です。
+サウナ経営者の皆様、ご連絡お待ちしています！noteのメッセージでも、[Instagram（@the_sauna_game）](https://www.instagram.com/the_sauna_game/)のDMでも大丈夫です。
 
 よかったら、自分のサウナを育てながらステッカーを集めてみてくださいな。
 
@@ -79,7 +79,5 @@ https://apps.apple.com/jp/app/id6840727844
 ゲームの遊び方は、こちらのnoteにまとめています。
 
 https://note.com/ken_t_code/n/nfa50f9ec6be6
-
-AIで個人開発するコツを発信しているので、**noteをフォロー**していただけると励みになります！
 
 それでは！
