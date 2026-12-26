@@ -105,7 +105,9 @@ https://note.com/ken_t_code/n/nca7f2a17408d
 
 https://note.com/ken_t_code/n/n96685f7b8b6d
 
-いまはタスク管理のLinearで、3つのAIエージェントが同じイシューの中で作業とレビューを引き継いでいます。最後に判断するのはボクです。
+2月に作った「appc」は、App StoreやRevenueCatのデータの取得をClaude Codeに任せたくて始めたものでした。いまは、MetaのAIエージェントのMuseがその役目をやってくれています。
+
+作業の引き継ぎはタスク管理のLinearにまとめました。3つのAIエージェントが同じイシューの中で作業とレビューを引き継いでいます。最後に判断するのはボクです。
 
 https://note.com/ken_t_code/n/ne502dc17a557
 
