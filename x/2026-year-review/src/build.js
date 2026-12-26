@@ -22,7 +22,7 @@ const E=24; // 月の帯の半分の高さ
 let svg='';
 const items=N.map(([d,t,c,k,w,h,m,day,cx,lv],i)=>{const top=i%2==0,sauna=k=='count';
  const x=sauna?cx:px(m,day),card=cx||x,s=top?-1:1,e=Y+s*E,bend=Y+s*(lv?92:72),end=Y+s*112;
- if(sauna){const a=px(6,1),b=px(12,1);svg+=`<rect x="${a}" y="${e+10}" width="${b-a}" height="16" rx="8" fill="${c}"/><path d="M${x} ${e+18}V${end}" stroke="${c}" stroke-width="4"/>`}
+ if(sauna){const a=px(6,1),b=X0+M*12;svg+=`<rect x="${a}" y="${e+10}" width="${b-a}" height="16" rx="8" fill="${c}"/><path d="M${x} ${e+18}V${end}" stroke="${c}" stroke-width="4"/>`}
  else svg+=`<path d="M${x} ${e}V${bend}H${card}V${end}" fill="none" stroke="${c}" stroke-width="4" stroke-linejoin="round"/><circle cx="${x}" cy="${e}" r="9" fill="${c}" stroke="#f4f9ff" stroke-width="3"/>`;
  return `<div class="col" style="left:${card-180}px;${top?`bottom:${1080-Y+110}px`:`top:${Y+110}px`}">
  ${top?`<p>${t}</p>${pic(k,w,h)}<span class="d" style="background:${c}">${d}</span>`:`<span class="d" style="background:${c}">${d}</span><p>${t}</p>${pic(k,w,h)}`}</div>`}).join('');
