@@ -1,5 +1,5 @@
 ---
-title: 
+title: サウナ経営ゲームに、全国のステッカーを集めるサウナパスポートを追加しました
 hashtags: [個人開発, アプリ]
 eyecatch: img/eyecatch.png
 price: 0
