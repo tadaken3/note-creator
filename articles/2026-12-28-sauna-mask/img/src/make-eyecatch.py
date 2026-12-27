@@ -41,3 +41,23 @@ cw=1130; ch=int(cw*670/pw); im.paste(ph.crop((ph.width-cw,270,ph.width,270+ch)).
 text(d,64,120,'サウナの',fo('zk9',112),ink,-4); text(d,60,250,'新常識',fo('zk9',152),ink,-4)
 d.rectangle([68*K,466*K,116*K,471*K],fill=(214,84,44)); text(d,68,492,'ベストサウナハットの',fo('zk7',30),ink,1); text(d,68,534,'サウナマスク',fo('zk7',30),ink,1)
 save(im,'D')
+# E 紐が写らないところまで、マスクに寄る
+def copy(im,ac):
+    d=ImageDraw.Draw(im)
+    text(d,64,120,'サウナの',fo('zk9',112),ink,-4); text(d,60,250,'新常識',fo('zk9',152),ink,-4)
+    d.rectangle([68*K,466*K,116*K,471*K],fill=ac); text(d,68,492,'ベストサウナハットの',fo('zk7',30),ink,1); text(d,68,534,'サウナマスク',fo('zk7',30),ink,1)
+im=Image.new('RGB',(W,H),(248,245,238)); pw=660; cw=815; ch=int(cw*670/pw)
+im.paste(ph.crop((ph.width-cw-14,425,ph.width-14,425+ch)).resize((pw*K,H),Image.LANCZOS),((1280-pw)*K,0)); copy(im,(214,84,44)); save(im,'E')
+# F 紐を外した切り抜き。メッシュ君をマスクの手前に置く（座標は幅2000で見たとき）
+full=Image.open(D+'src/mask-cutout.png'); k=full.width/2000
+def part(pts,keep=None):
+    m=Image.new('L',full.size,0); ImageDraw.Draw(m).polygon([(x*k,y*k) for x,y in pts],fill=255); m=m.filter(ImageFilter.GaussianBlur(1.2))
+    g=full.copy(); g.putalpha(ImageChops.multiply(full.getchannel('A'),m)); return g.crop(g.getchannel('A').getbbox())
+mask=part([(1156,380),(1500,270),(2000,270),(2000,1360),(1290,1360),(1288,1140),(1262,1020),(1235,880),(1200,700),(1172,540)])
+kun=part([(0,250),(560,250),(560,480),(700,660),(752,880),(738,920),(700,924),(655,914),(640,918),(700,975),(742,1015),(772,1055),(784,1100),(764,1142),(715,1158),(640,1154),(604,1160),(596,1200),(596,1260),(588,1340),(566,1420),(520,1460),(0,1460)])
+def place(im,g,w,x,y,sh,op):
+    g=g.resize((int(w*K),int(g.height*w*K/g.width)),Image.LANCZOS); L=Image.new('L',(W,H),0)
+    for dx,dy,bl,o in ((10,24,24,op),(3,6,6,op*.7)):
+        l=Image.new('L',(W,H),0); l.paste(g.getchannel('A'),(int((x+dx)*K),int((y+dy)*K))); L=ImageChops.lighter(L,l.filter(ImageFilter.GaussianBlur(bl*K)).point(lambda v:int(v*o)))
+    im.paste(Image.new('RGB',(W,H),sh),(0,0),L); im.paste(g,(int(x*K),int(y*K)),g)
+im=bg((250,247,240),(232,225,212),.7,.45); place(im,mask,455,775,70,(90,70,50),.42); place(im,kun,270,590,225,(60,45,30),.42); copy(im,(214,84,44)); save(im,'F')
