@@ -61,3 +61,26 @@ def place(im,g,w,x,y,sh,op):
         l=Image.new('L',(W,H),0); l.paste(g.getchannel('A'),(int((x+dx)*K),int((y+dy)*K))); L=ImageChops.lighter(L,l.filter(ImageFilter.GaussianBlur(bl*K)).point(lambda v:int(v*o)))
     im.paste(Image.new('RGB',(W,H),sh),(0,0),L); im.paste(g,(int(x*K),int(y*K)),g)
 im=bg((250,247,240),(232,225,212),.7,.45); place(im,mask,455,775,70,(90,70,50),.42); place(im,kun,270,590,225,(60,45,30),.42); copy(im,(214,84,44)); save(im,'F')
+# G 絡まっていた紐を、耳にかける輪の形に描き直す。メッシュ君は右下に置く
+import math, random
+def strap(im,p,wd):
+    pts=[]
+    for i in range(1601):
+        t=i/1600; u=1-t
+        pts.append(tuple(K*(u**3*p[0][j]+3*u*u*t*p[1][j]+3*u*t*t*p[2][j]+t**3*p[3][j]) for j in (0,1)))
+    def stroke(w,off=(0,0)):
+        l=Image.new('L',(W,H),0); q=ImageDraw.Draw(l); r=w*K/2
+        for x,y in pts: q.ellipse([x+off[0]*K-r,y+off[1]*K-r,x+off[0]*K+r,y+off[1]*K+r],fill=255)
+        return l
+    for off,bl,o in (((8,20),18,.34),((3,6),5,.3)):
+        im.paste(Image.new('RGB',(W,H),(90,70,50)),(0,0),stroke(wd,off).filter(ImageFilter.GaussianBlur(bl*K)).point(lambda v:int(v*o)))
+    body=stroke(wd); im.paste(Image.new('RGB',(W,H),(17,18,22)),(0,0),body)
+    hi=stroke(wd*.3,(-1.6,-1.2)).filter(ImageFilter.GaussianBlur(1.3*K)).point(lambda v:int(v*.5)); im.paste(Image.new('RGB',(W,H),(70,74,86)),(0,0),ImageChops.multiply(hi,body))
+    tx=Image.new('L',(W,H),0); q=ImageDraw.Draw(tx)  # 織り目
+    for i in range(4,len(pts)-4,5):
+        (x0,y0),(x1,y1)=pts[i-2],pts[i+2]; a=math.atan2(y1-y0,x1-x0)+1.05; r=wd*K*.42
+        q.line([pts[i][0]-math.cos(a)*r,pts[i][1]-math.sin(a)*r,pts[i][0]+math.cos(a)*r,pts[i][1]+math.sin(a)*r],fill=60,width=K)
+    im.paste(Image.new('RGB',(W,H),(96,100,112)),(0,0),ImageChops.multiply(tx.filter(ImageFilter.GaussianBlur(.7)),body))
+im=bg((250,247,240),(232,225,212),.7,.45)
+strap(im,[(790,158),(560,110),(560,640),(862,572)],12)
+place(im,mask,455,775,70,(90,70,50),.42); place(im,kun,205,1058,335,(10,8,6),.6); copy(im,(214,84,44)); save(im,'G')
