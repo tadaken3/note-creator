@@ -56,3 +56,6 @@ m=Image.new('L',full.size,0); ImageDraw.Draw(m).polygon([(x*k,y*k) for x,y in [(
 kun=full.copy(); kun.putalpha(ImageChops.multiply(full.getchannel('A'),m.filter(ImageFilter.GaussianBlur(1.2)))); kun=kun.crop(kun.getchannel('A').getbbox())
 mk=Image.open(D+'src/mask-strap-cutout.png'); mk=mk.crop(mk.getchannel('A').getbbox())
 im=bg((250,247,240),(232,225,212),.7,.45); place(im,mk,690,560,35,(90,70,50),.42); place(im,kun,200,630,345,(90,70,50),.42); copy(im,(214,84,44)); save(im,'H')
+# Hの色ちがい。H1 クリーム、H2 カスタード（C案の色）、H3 影のない平らな生成り（D案の色）
+for n,c0,c1,sh in (('H1',(255,248,224),(250,234,192),(120,90,30)),('H2',(250,232,142),(240,212,96),(110,80,10)),('H3',(248,245,238),(248,245,238),(90,70,50))):
+    im=bg(c0,c1,.7,.45); place(im,mk,690,560,35,sh,.40); place(im,kun,200,630,345,sh,.40); copy(im,ink if n=='H2' else (214,84,44)); save(im,n)
