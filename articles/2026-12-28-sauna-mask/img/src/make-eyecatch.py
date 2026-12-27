@@ -41,3 +41,18 @@ cw=1130; ch=int(cw*670/pw); im.paste(ph.crop((ph.width-cw,270,ph.width,270+ch)).
 text(d,64,120,'サウナの',fo('zk9',112),ink,-4); text(d,60,250,'新常識',fo('zk9',152),ink,-4)
 d.rectangle([68*K,466*K,116*K,471*K],fill=(214,84,44)); text(d,68,492,'ベストサウナハットの',fo('zk7',30),ink,1); text(d,68,534,'サウナマスク',fo('zk7',30),ink,1)
 save(im,'D')
+# H 撮り直した写真のマスク（紐は実物）と、メッシュ君の切り抜き。どちらも描き足していない
+def copy(im,ac):
+    d=ImageDraw.Draw(im)
+    text(d,64,120,'サウナの',fo('zk9',112),ink,-4); text(d,60,250,'新常識',fo('zk9',152),ink,-4)
+    d.rectangle([68*K,466*K,116*K,471*K],fill=ac); text(d,68,492,'ベストサウナハットの',fo('zk7',30),ink,1); text(d,68,534,'サウナマスク',fo('zk7',30),ink,1)
+def place(im,g,w,x,y,sh,op):
+    g=g.resize((int(w*K),int(g.height*w*K/g.width)),Image.LANCZOS); L=Image.new('L',(W,H),0)
+    for dx,dy,bl,o in ((10,24,24,op),(3,6,6,op*.7)):
+        l=Image.new('L',(W,H),0); l.paste(g.getchannel('A'),(int((x+dx)*K),int((y+dy)*K))); L=ImageChops.lighter(L,l.filter(ImageFilter.GaussianBlur(bl*K)).point(lambda v:int(v*o)))
+    im.paste(Image.new('RGB',(W,H),sh),(0,0),L); im.paste(g,(int(x*K),int(y*K)),g)
+full=Image.open(D+'src/mask-cutout.png'); k=full.width/2000
+m=Image.new('L',full.size,0); ImageDraw.Draw(m).polygon([(x*k,y*k) for x,y in [(0,250),(560,250),(560,480),(664,640),(700,715),(722,790),(745,880),(736,918),(700,922),(655,912),(612,900),(690,985),(730,1022),(766,1058),(784,1100),(764,1142),(715,1158),(640,1154),(604,1160),(596,1200),(596,1260),(588,1340),(566,1420),(520,1460),(0,1460)]],fill=255)
+kun=full.copy(); kun.putalpha(ImageChops.multiply(full.getchannel('A'),m.filter(ImageFilter.GaussianBlur(1.2)))); kun=kun.crop(kun.getchannel('A').getbbox())
+mk=Image.open(D+'src/mask-strap-cutout.png'); mk=mk.crop(mk.getchannel('A').getbbox())
+im=bg((250,247,240),(232,225,212),.7,.45); place(im,mk,690,560,35,(90,70,50),.42); place(im,kun,200,630,345,(90,70,50),.42); copy(im,(214,84,44)); save(im,'H')
