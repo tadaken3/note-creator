@@ -66,7 +66,7 @@ https://www.youtube.com/watch?v=viJOe3q5Vi0
 
 https://bestsoundrecords.net/items/6b2c766a6ef7c956d6fd3c74
 
-## ゲームでもサウナグッズを作りたい
+## ゲームでもサウナグッズを作れる
 
 ボクは[サウナ経営ゲーム「THE SAUNA」](https://the-sauna.app/)を作っています。サウナを開いて施設や料金を整え「ムシュラン」の今年のベストサウナ11選に選ばれることを目指すゲームです。
 
