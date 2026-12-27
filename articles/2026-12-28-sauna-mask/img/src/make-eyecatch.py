@@ -1,4 +1,4 @@
-# 見出し画像の案を作る。先に cutout.py で mask-cutout.png を作っておく。リポジトリの直下で
+# 見出し画像の案を作る（採用はH3）。先に cutout.py と cutout-mask.py で切り抜きを作っておく。リポジトリの直下で
 #   python3 articles/2026-12-28-sauna-mask/img/src/make-eyecatch.py フォントのフォルダ 出力先のフォルダ
 # フォント（Google Fonts）: zk9/zk7 = Zen Kaku Gothic New 900/700、sm = Shippori Mincho B1 800、of = Outfit 600
 import sys
