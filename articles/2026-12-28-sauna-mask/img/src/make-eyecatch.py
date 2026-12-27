@@ -1,17 +1,43 @@
-# 見出し画像を作る。先に cutout.py で mask-cutout.png を作っておく。リポジトリの直下で
-#   python3 articles/2026-12-28-sauna-mask/img/src/make-eyecatch.py NotoSansJP-Black.ttf
+# 見出し画像の案を作る。先に cutout.py で mask-cutout.png を作っておく。リポジトリの直下で
+#   python3 articles/2026-12-28-sauna-mask/img/src/make-eyecatch.py フォントのフォルダ 出力先のフォルダ
+# フォント（Google Fonts）: zk9/zk7 = Zen Kaku Gothic New 900/700、sm = Shippori Mincho B1 800、of = Outfit 600
 import sys
-from PIL import Image, ImageDraw, ImageFont
-D='articles/2026-12-28-sauna-mask/img/'
-font=lambda n: ImageFont.truetype(sys.argv[1],n)
-W,H=1280,670; navy=(14,21,36); yel=(255,213,74); red=(232,64,48)
-im=Image.new('RGB',(W,H),yel)
-g=Image.open(D+'src/mask-cutout.png'); g=g.crop(g.getchannel('A').getbbox())
-g=g.resize((660,round(g.height*660/g.width)),Image.LANCZOS)
-im.paste(g,(W-660-8,H-g.height),g)
-d=ImageDraw.Draw(im)
-d.text((48,60),'サウナの',font=font(92),fill=navy)
-d.text((44,175),'新常識',font=font(180),fill=red)
-d.text((46,415),'サウナマスク',font=font(92),fill=navy)
-d.text((50,585),'Ken.T ｜ THE SAUNA開発者',font=font(36),fill=navy)
-im.save(D+'eyecatch.png')
+from PIL import Image, ImageDraw, ImageFont, ImageFilter, ImageChops
+F,O=sys.argv[1:3]; D='articles/2026-12-28-sauna-mask/img/'
+K=2; W,H=1280*K,670*K
+fo=lambda n,s: ImageFont.truetype(f'{F}/{n}.ttf',int(s*K))
+g0=Image.open(D+'src/mask-cutout.png'); g0=g0.crop(g0.getchannel('A').getbbox())
+def bg(c0,c1,cx,cy):
+    m=Image.radial_gradient('L').resize((int(W*1.7),int(W*1.7))); m=m.crop((int(W*.85-cx*W),int(W*.85-cy*H),int(W*.85-cx*W)+W,int(W*.85-cy*H)+H))
+    return Image.composite(Image.new('RGB',(W,H),c1),Image.new('RGB',(W,H),c0),m)
+def product(im,w,x,y,sh,op,rot=0):
+    g=g0.resize((int(w*K),int(g0.height*w*K/g0.width)),Image.LANCZOS)
+    if rot: g=g.rotate(rot,expand=True,resample=Image.BICUBIC)
+    a=g.getchannel('A'); L=Image.new('L',(W,H),0)
+    for dx,dy,bl,o in ((10,26,26,op),(3,7,7,op*.7)):
+        l=Image.new('L',(W,H),0); l.paste(a,(int((x+dx)*K),int((y+dy)*K))); l=l.filter(ImageFilter.GaussianBlur(bl*K)).point(lambda v:int(v*o)); L=ImageChops.lighter(L,l)
+    im.paste(Image.new('RGB',(W,H),sh),(0,0),L); im.paste(g,(int(x*K),int(y*K)),g)
+def text(d,x,y,s,f,c,sp=0):
+    for ch in s: d.text((x*K,y*K),ch,font=f,fill=c); x+=d.textlength(ch,font=f)/K+sp
+def save(im,n): im.resize((1280,670),Image.LANCZOS).save(f'{O}/{n}.png')
+# A 生成りの地に大きいゴシック
+im=bg((250,247,240),(232,225,212),.7,.45); product(im,700,566,165,(90,70,50),.42); d=ImageDraw.Draw(im); ink=(28,28,30)
+text(d,64,120,'サウナの',fo('zk9',112),ink,-4); text(d,60,250,'新常識',fo('zk9',152),ink,-4)
+d.rectangle([68*K,466*K,116*K,471*K],fill=(214,84,44)); text(d,68,492,'ベストサウナハットの',fo('zk7',30),ink,1); text(d,68,534,'サウナマスク',fo('zk7',30),ink,1)
+save(im,'A')
+# B サウナの熱を思わせる赤茶に明朝
+im=bg((226,112,66),(176,66,36),.7,.45); product(im,700,566,165,(70,18,6),.55); d=ImageDraw.Draw(im); w=(255,247,236)
+text(d,62,112,'サウナの',fo('sm',112),w,-4); text(d,58,240,'新常識',fo('sm',152),w,-4)
+d.rectangle([68*K,466*K,116*K,469*K],fill=w); text(d,68,492,'ベストサウナハットの',fo('zk7',30),w,1); text(d,68,534,'サウナマスク',fo('zk7',30),w,1)
+save(im,'B')
+# C メッシュ君の黄色。文字は墨1色
+im=bg((250,232,142),(240,212,96),.7,.45); product(im,700,566,165,(110,80,10),.42); d=ImageDraw.Draw(im)
+text(d,64,120,'サウナの',fo('zk9',112),ink,-4); text(d,60,250,'新常識',fo('zk9',152),ink,-4)
+d.rectangle([68*K,466*K,116*K,471*K],fill=ink); text(d,68,492,'ベストサウナハットの',fo('zk7',30),ink,1); text(d,68,534,'サウナマスク',fo('zk7',30),ink,1)
+save(im,'C')
+# D 切り抜かず、マスクに寄った写真を右に大きく置く
+im=Image.new('RGB',(W,H),(248,245,238)); ph=Image.open(D+'fig-mask.jpg').convert('RGB'); pw=700
+cw=1130; ch=int(cw*670/pw); im.paste(ph.crop((ph.width-cw,270,ph.width,270+ch)).resize((pw*K,H),Image.LANCZOS),((1280-pw)*K,0)); d=ImageDraw.Draw(im)
+text(d,64,120,'サウナの',fo('zk9',112),ink,-4); text(d,60,250,'新常識',fo('zk9',152),ink,-4)
+d.rectangle([68*K,466*K,116*K,471*K],fill=(214,84,44)); text(d,68,492,'ベストサウナハットの',fo('zk7',30),ink,1); text(d,68,534,'サウナマスク',fo('zk7',30),ink,1)
+save(im,'D')
