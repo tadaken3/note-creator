@@ -8,7 +8,7 @@ src=open('tools/make_store_shots.py').read().split('if "onemore" in sys.argv')[0
 __file__=os.path.abspath('tools/make_store_shots.py')
 exec(compile(src,__file__,'exec'))
 import onemore_scene as scene
-WHO=8   # 画面に出す熱波師（text_ja.py の応募者の番号。8 は熱クマ）
+WHO=1   # 画面に出す熱波師（text_ja.py の応募者の番号。1 は鱒山みなみ）
 shop0=scene.shop
 def shop(*args):
     g,lid=shop0(*args); g.staff['aufguss']['nick']=WHO; return g,lid
