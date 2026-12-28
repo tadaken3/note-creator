@@ -1,14 +1,13 @@
 # 記事の画像を作る。リポジトリの直下で
-#   python3 articles/2026-12-28-nepparashi-onemore/img/src/make-images.py ゲームのリポジトリ NotoSansJP.ttf 撮った道具の画面のフォルダ 1.2.1の版のフォルダ
-# 1.2.1の版のフォルダでは、先に tools/make_store_shots.py iphone onemore を流して、10・11 を撮り直しておく
-# 道具の画面は capture-tools.py で撮る
+#   python3 articles/2026-12-28-nepparashi-onemore/img/src/make-images.py ゲームのリポジトリ NotoSansJP.ttf 撮った画面のフォルダ
+# ゲームの画面は、先に capture-tools.py で撮る
 import io, subprocess, sys
 from PIL import Image, ImageDraw, ImageFont
-G=sys.argv[1].rstrip('/')+'/'; FP=sys.argv[2]; V=sys.argv[4].rstrip('/')+'/'
+G=sys.argv[1].rstrip('/')+'/'; FP=sys.argv[2]
 D='articles/2026-12-28-nepparashi-onemore/img/'
 def font(size,w='Black'):
     f=ImageFont.truetype(FP,size); f.set_variation_by_name(w); return f
-shot=lambda n: Image.open(V+f'store/screenshots/iphone69/{n}.png').convert('RGB')
+shot=lambda n: Image.open(sys.argv[3].rstrip('/')+f'/{n}.png').convert('RGB')
 a=shot('10'); a.save(D+'fig-onemore.png')
 # クリアの画面（ストアの紹介画像 11 の右）
 shot('11').crop((1452,403,2826,1181)).save(D+'fig-clear.png')
