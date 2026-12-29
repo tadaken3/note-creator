@@ -42,6 +42,7 @@ def main(argv):
     line, para_max = o['--line'], o['--line'] * o['--para-lines']
     s = re.sub(r'\A---.*?---\n', '', open(files[0], encoding='utf-8').read(), flags=re.S)
     s = re.sub(r'```.*?```', '```', s, flags=re.S)
+    s = re.sub(r'(?<!!)\[([^\]]+)\]\(https?://[^)]+\)', r'\1', s)  # 文中のリンクは、読者に見える文字だけを数える
     chunks = [c.strip() for c in s.split('\n\n') if c.strip()]
     paras = [c.replace('\n', '') for c in chunks if not c.startswith(SKIP)]
     hits = []
