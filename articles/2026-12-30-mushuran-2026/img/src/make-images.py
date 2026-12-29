@@ -35,15 +35,4 @@ for i,(a,p,n,t,m,k) in enumerate(ROWS):
 im.save(D+'fig-list.png',optimize=True)
 for s,o in (('chapter02/shikiji.jpg','fig-shikiji.jpg'),('chapter06/sauna-tokyo.jpg','fig-sauna-tokyo.jpg')):
     ImageOps.exif_transpose(Image.open(BOOK.rstrip('/')+'/'+s)).convert('RGB').save(D+o,quality=90)
-# 見出し画像 1280×670
-W,H=1280,670; im=Image.new('RGB',(W,H),yel); d=ImageDraw.Draw(im)
-d.text((50,48),'サウナ経営ゲームの開発者が選ぶ',font=font(48),fill=navy)
-d.text((44,330),'ガチ推し',font=font(184),fill=navy,anchor='ls')
-f=font(112); d.text((46,590),'サウナ',font=f,fill=navy,anchor='ls'); x=46+d.textlength('サウナ',font=f)+8
-g=font(240); d.text((x,590),'11',font=g,fill=red,anchor='ls'); x+=d.textlength('11',font=g)+8
-d.text((x,590),'軒',font=f,fill=navy,anchor='ls')
-s=196; x0=W-3*s-20-24
-for j,k in enumerate((0,1,4,3,7,6)):
-    x=838+(j%2)*(s+14); y=36+(j//2)*(s+6)
-    im.paste(icon(k).resize((s,s-8),Image.NEAREST),(x,y)); d.rectangle((x-3,y-3,x+s+2,y+s-6),outline=navy,width=6)
-im.save(D+'eyecatch.png',optimize=True)
+# 見出し画像は make-eyecatch.py で作る（案Bを採用）

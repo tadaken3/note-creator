@@ -20,7 +20,7 @@ a=Image.new('RGB',(W,H),yel); d=ImageDraw.Draw(a); text(d)
 a.paste(crop('fig-yokozuna.jpg',(.0,.04,.87,1),(W-764,H)),(764,0)); d.rectangle((758,0,763,H),fill=navy); a.save(OUT+'/eyecatch-a.png',optimize=True)
 # B: 看板の写真3枚
 b=Image.new('RGB',(W,H),yel); d=ImageDraw.Draw(b); text(d)
-P=[('fig-yokozuna.jpg',(0,.33,.87,.68)),('fig-soka.jpg',(.012,.035,.655,.59)),('fig-shikiji.jpg',(.2,.46,.9,.76))]
+P=[('fig-yokozuna.jpg',(0,.435,.87,.76)),('fig-soka.jpg',(.012,.035,.655,.59)),('fig-shikiji.jpg',(.2,.46,.9,.76))]
 s,t=492,206
 for i,(n,box) in enumerate(P):
     x,y=772,16+i*(t+10); b.paste(crop(n,box,(s,t)),(x,y)); d.rectangle((x-3,y-3,x+s+2,y+t+2),outline=navy,width=5)
