@@ -37,6 +37,7 @@ def main(argv):
     hits, n_comma, n_char = [], 0, 0
     body = open(files[0], encoding='utf-8').read()
     body = re.sub(r'\A---\n.*?\n---\n', lambda m: '\n' * m.group(0).count('\n'), body, flags=re.S)
+    body = re.sub(r'(?<!!)\[([^\]]+)\]\(https?://[^)]+\)', r'\1', body)  # 文中のリンクは、読者に見える文字だけを数える
     in_code = False
     for i, line in enumerate(body.split('\n'), 1):
         if line.lstrip().startswith('```'):

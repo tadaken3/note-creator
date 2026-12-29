@@ -71,7 +71,7 @@ def check(path, run_limit, num_limit):
         if not par:
             return
         text = ''.join(par)
-        plain = re.sub(r'<[^>]+>|\*\*|\[\^[^\]]+\]', '', text)
+        plain = re.sub(r'<[^>]+>|\*\*|\[\^[^\]]+\]', '', re.sub(r'(?<!!)\[([^\]]+)\]\(https?://[^)]+\)', r'\1', text))
         n = count_nums(plain)
         if n >= num_limit:
             out.append(f'{par_start}: 数字が{n}個ある段落（{plain[:24]}…）。裏付けに要る1つを残し、比べる数字は表か図へ')

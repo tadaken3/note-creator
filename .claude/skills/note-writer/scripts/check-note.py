@@ -113,7 +113,7 @@ def main(argv):
         if re.match(r'\|\s*:?-{3,}', s):
             notes.append(f'{i}: Markdown の表。note には表が無く、貼ると記号のまま出るので、画像にして貼る')
         if not s.startswith('|'):
-            plain = re.sub(r'\*\*|^[-*>] |^\d+\. |https?://\S+', '', s)
+            plain = re.sub(r'\*\*|^[-*>] |^\d+\. |https?://\S+', '', re.sub(r'(?<!!)\[([^\]]+)\]\(https?://[^)]+\)', r'\1', s))
             chars += len(plain)
 
     if chars < o['--min'] or chars > o['--max']:
