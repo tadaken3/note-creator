@@ -33,7 +33,7 @@ for i,(a,p,n,t,m,k) in enumerate(ROWS):
     d.text((268,y+75),t,font=font(35,700),fill=brown,anchor='lm')
     im.paste(icon(k).resize((90,84),Image.NEAREST),(W-120,y+9))
 im.save(D+'fig-list.png',optimize=True)
-for s,o in (('chapter02/shikiji.jpg','fig-shikiji.jpg'),('chapter06/soka-rakko.jpg','fig-soka.jpg'),('chapter06/sauna-tokyo.jpg','fig-sauna-tokyo.jpg')):
+for s,o in (('chapter02/shikiji.jpg','fig-shikiji.jpg'),('chapter06/sauna-tokyo.jpg','fig-sauna-tokyo.jpg')):
     ImageOps.exif_transpose(Image.open(BOOK.rstrip('/')+'/'+s)).convert('RGB').save(D+o,quality=90)
 # 見出し画像 1280×670
 W,H=1280,670; im=Image.new('RGB',(W,H),yel); d=ImageDraw.Draw(im)
