@@ -49,6 +49,11 @@ def main(argv):
         o['--max'] = max(o['--max'], 5000)
         o['--h2-max'] = max(o['--h2-max'], 9)
 
+    # 挨拶やお知らせの短い記事（length: short）は、本人の指定で短くし、見出しを置かなくてよい
+    short = fm.get('length') == 'short'
+    if short:
+        o['--min'] = min(o['--min'], 200)
+
     title = fm.get('title', '').strip('"\'')
     if not title:
         hits.append('front matter: title が空')
@@ -120,7 +125,7 @@ def main(argv):
         hits.append(f'全体: 本文が{chars}字（{o["--min"]}〜{o["--max"]}字）')
     if h2 > o['--h2-max']:
         hits.append(f'全体: 大見出しが{h2}本（{o["--h2-max"]}本まで。4〜6本が目安）')
-    if h2 == 0:
+    if h2 == 0 and not short:
         hits.append('全体: 大見出し（##）が無い')
     if images == 0:
         notes.append('全体: 本文に画像が無い。画面写真か実物の写真を1つ入れる')
