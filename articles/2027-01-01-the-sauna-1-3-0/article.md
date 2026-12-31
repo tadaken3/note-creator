@@ -7,6 +7,8 @@ status: review
 url: 
 ---
 
+だれもいないサウナで、ロッカーの扉だけが開きました。
+
 あけましておめでとうございます。
 [Ken.T](https://x.com/KenT_code3)です。
 
