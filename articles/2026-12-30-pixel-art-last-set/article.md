@@ -20,7 +20,7 @@ url: https://note.com/ken_t_code/n/n38a7bf6bfa79
 
 まだ行けていない憧れの店も入れた、**ボクの理想の1セット**です。21秒の動画なので、ぜひ音を出してお楽しみください。
 
-https://www.instagram.com/share/JKD0AQHTP
+https://www.instagram.com/reel/DhmwIIKJTHG/
 
 人物も曲も入れていません。聞こえるのは、ロウリュと水と風の音です。
 

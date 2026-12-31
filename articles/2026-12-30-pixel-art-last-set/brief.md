@@ -34,4 +34,4 @@ https://note.com/ken_t_code/n/n38a7bf6bfa79
 - 「まだ行けていない憧れの店も入れた」と足した。
 - 箇条書きを「サウナ室：サウナ横綱」の形にした。
 - ハッシュタグを7個にし、個人開発と the_Sauna を外して、水風呂、外気浴、ドット、ロウリュを足した。
-- リールは共有リンク（instagram.com/share/…）で貼られ、公開直後のカードは「Login • Instagram」の表示だった。
+- リールは共有リンク（instagram.com/share/…）で貼られ、公開直後のカードは「Login • Instagram」の表示だった。本人が `instagram.com/reel/…` のURLに貼り直し、動画の埋め込みになった（同日19:41）。
