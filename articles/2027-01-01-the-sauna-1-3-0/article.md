@@ -66,6 +66,6 @@ THE SAUNAはサウナを開いて施設や料金を整え、「ムシュラン�
 
 よかったら、自分のサウナをのんびり眺めてみてくださいな。
 
-https://apps.apple.com/app/apple-store/id6840727844?pt=121868571&ct=note&mt=8
+https://apps.apple.com/jp/app/id6840727844?pt=121868571&ct=note&mt=8
 
 それでは！
