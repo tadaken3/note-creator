@@ -1,5 +1,5 @@
 ---
-title: レビュー1件から2日で、サウナを眺めるだけのモードができた話
+title: だれもいないサウナを、ゲームの中で眺められるようにしました
 hashtags: [個人開発, サウナ, インディーゲーム, ドット絵, the_Sauna]
 eyecatch: img/eyecatch.png
 price: 0
