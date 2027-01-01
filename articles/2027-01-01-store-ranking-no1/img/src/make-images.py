@@ -21,15 +21,19 @@ for r in (1,5,10,15,20,25):
     g+=f'<line x1="100" x2="1120" y1="{Y(r)}" y2="{Y(r)}" stroke="{"#ffd54a" if r==1 else "#2b3650"}" stroke-width="{4 if r==1 else 2}" {"stroke-dasharray=\'14 10\'" if r==1 else ""}/><text x="84" y="{Y(r)+10}" font-size="28" text-anchor="end" fill="{"#f5f7fa" if r==1 else "#96a0b2"}">{r}位</text>'
 for i,l in enumerate('12/23 24 25 26 27 28 29 30 31 1/1'.split()):
     g+=f'<text x="{100+102*i+51}" y="{Y(25)+48}" font-size="28" text-anchor="middle" fill="#96a0b2">{l}</text>'
+# 10万回を超えたリールを出した日（インサイトのグラフの始まりの日）。時刻は分からないので、その日の欄の中央に置く
+for day,l in ((3,'18万回'),(5,'10万回'),(7,'10万回')):
+    x=100+102*day+51
+    g+=f'<line x1="{x}" x2="{x}" y1="{Y(5)+6}" y2="{Y(25)}" stroke="#ff7ac8" stroke-width="3" stroke-dasharray="4 8"/><rect x="{x-56}" y="{Y(5)-40}" width="112" height="46" rx="10" fill="#ff7ac8"/><text x="{x}" y="{Y(5)-7}" font-size="28" text-anchor="middle" fill="#0e1524">{l}</text>'
 pts=' '.join(f'{X(t):.1f},{Y(r)}' for t,r in rows)
 g+=f'<polyline points="{pts}" fill="none" stroke="#5aa9ff" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/>'
-lab={7:(58,12),22:(0,46),19:(0,-26)}
+lab={7:(58,12),22:(-42,46),19:(0,-26)}
 for i,(t,r) in enumerate(rows):
     if i in(0,len(rows)-1) or r==22:
         dx,dy=lab[r]
         g+=f'<circle cx="{X(t):.1f}" cy="{Y(r)}" r="11" fill="#5aa9ff" stroke="#0e1524" stroke-width="4"/><text x="{X(t)+dx:.1f}" y="{Y(r)+dy}" font-size="38" text-anchor="middle" fill="#f5f7fa">{r}位</text>'
 g+=f'<text x="1120" y="{Y(1)+42}" font-size="32" text-anchor="end" fill="#f5f7fa">今年の目標</text>'
-open(S+'fig-rank.html','w').write(CSS+f'<div class="w" style="padding:48px 50px 36px"><h1>配信初日からの順位</h1><svg width="1180" height="640" style="margin-top:24px">{g}</svg><div style="font-size:24px;color:#96a0b2">App Storeの有料ゲーム・ストラテジー。12/23 18:07〜1/1 8:56の記録（初日の朝の116位は除く）</div></div>')
+open(S+'fig-rank.html','w').write(CSS+f'<div class="w" style="padding:48px 50px 36px"><h1>順位と、10万回を超えたリールを出した日</h1><svg width="1180" height="640" style="margin-top:24px">{g}</svg><div style="font-size:24px;color:#96a0b2">App Storeの有料ゲーム・ストラテジー。12/23 18:07〜1/1 8:56の記録（初日の朝の116位は除く）<br>ピンクは10万回を超えたリールを出した日。回数は1月1日時点の閲覧数</div></div>')
 open(S+'fig-reel.html','w').write(CSS+'<div class="w" style="padding:40px"><img src="reel.png" style="display:block;width:900px;margin:0 auto;border-radius:24px"></div>')
 open(S+'eyecatch.html','w').write(CSS+'''<div class="w" style="height:670px"><div style="position:absolute;right:40px;top:40px;width:470px;height:590px;border-radius:24px;background:url(game.png) -505px -180px/1850px auto"></div>
 <div style="position:absolute;left:60px;top:70px;font-weight:700;font-size:44px">サウナ経営ゲームで</div>
