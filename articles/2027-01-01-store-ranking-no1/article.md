@@ -10,7 +10,7 @@ url:
 あけましておめでとうございます。
 Ken.Tです。
 
-ボクは[サウナ経営ゲーム「THE SAUNA」](https://the-sauna.app/?utm_source=note&utm_medium=article)を作っています。今年の目標は、このゲームで**App Storeのランキング1位**を取ることです！対象は、有料ゲームの「ストラテジー」のランキングです。
+ボクは[サウナ経営ゲーム「THE SAUNA」](https://the-sauna.app/?utm_source=note&utm_medium=article)を作っています。今年の目標は、このゲームで**App Storeのランキング1位**を取ることです。対象は、有料ゲームの「ストラテジー」のランキングです。
 
 1位を目指すのは、THE SAUNAをサウナゲームの定番にしたいからです。
 
