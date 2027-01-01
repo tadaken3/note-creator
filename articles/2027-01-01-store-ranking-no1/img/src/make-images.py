@@ -7,7 +7,7 @@ S='img/src/'
 if len(sys.argv)>1:
     from PIL import Image
     im=Image.open(sys.argv[1]).convert('RGB'); k=im.width/923
-    a,b=[im.crop((0,int(t*k),im.width,int(u*k))) for t,u in((398,614),(862,1600))]
+    a,b=[im.crop((0,int(t*k),im.width,int(u*k))) for t,u in((480,697),(945,1682))]
     o=Image.new('RGB',(im.width,a.height+b.height),'white'); o.paste(a,(0,0)); o.paste(b,(0,a.height)); o.save(S+'reel.png')
 rows=[(D.strptime(r['datetime_jst'],'%Y-%m-%d %H:%M'),int(r['rank'])) for r in csv.DictReader(open('data/ranking.csv'))][1:]
 t0,t1=D(2026,12,23),D(2027,1,2)
