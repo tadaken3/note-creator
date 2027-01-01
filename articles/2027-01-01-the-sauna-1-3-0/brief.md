@@ -86,3 +86,5 @@ THE SAUNA 1.3.0 の紹介記事。本人の依頼「THE SAUNAのv1.3.0の紹介�
 どれも 1.3.0 のゲームを動かして撮った見本の店（img/src/capture.py、make-images.py）。本人の遊んだ記録は写っていない。
 
 fig-locker.png は、不具合を直す1つ前の版（the-sauna の 108b016）を動かして撮った本物の画面。黄色い枠だけ後から足した（img/src/capture-locker.py、make-locker.py）。本人の希望で追加（2027-01-01）。
+
+1枚目（fig-watch.png）と見出し画像は、タイトルに合わせて「人なし」の湖畔のお店に替えた（本人の希望、2027-01-01。img/src/capture-empty.py、make-empty.py）。
