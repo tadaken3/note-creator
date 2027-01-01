@@ -35,3 +35,7 @@ open(S+'eyecatch.html','w').write(CSS+'''<div class="w" style="height:670px"><di
 <div style="position:absolute;left:60px;top:70px;font-weight:700;font-size:44px">サウナ経営ゲームで</div>
 <div style="position:absolute;left:54px;top:150px;font-weight:900;font-size:112px;line-height:1.15;white-space:nowrap">今年はストア<br><span style="color:#ffd54a;font-size:230px;line-height:1.1">1位</span>へ</div>
 <div style="position:absolute;left:60px;bottom:44px;font-weight:700;font-size:32px">Ken.T ｜ THE SAUNA開発者</div></div>''')
+
+# 18万回のあとに出したリールから3本。画面写真からグラフだけを切り抜いた（img/src/reel-a〜c.png）。題・日付の文字・フォローの数は足さない。
+P=''.join(f'<div style="flex:1;background:#fff;border-radius:20px;padding:26px 14px 18px;color:#0e1524;text-align:center"><div style="font-weight:700;font-size:28px;color:#5b6475">閲覧数</div><div style="font-weight:900;font-size:68px;line-height:1.25">{v}</div><img src="reel-{n}.png" style="display:block;width:100%;margin-top:18px"></div>' for n,v in (('a','108,063'),('b','19,523'),('c','108,614')))
+open(S+'fig-reels.html','w').write(CSS+f'<div class="w" style="padding:44px 36px 36px"><h1 style="font-size:46px">18万回のあとに出したリールから3本</h1><div style="display:flex;gap:20px;margin-top:30px">{P}</div><div style="font-size:24px;color:#96a0b2;margin-top:24px">赤紫の線がこのリール、点線がふだんのリール。縦の目盛りは3本で違います</div></div>')
