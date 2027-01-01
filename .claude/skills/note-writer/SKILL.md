@@ -72,7 +72,8 @@ Ken.T の一人称「ボク」で書き、AI が書いたという注釈は入�
 - 人物は初出で、読者に誰なのかが分かる一言を添え、さん付けにする。
 - リンクは発表元を確かめてから貼る。URL だけの行にして、カードにする。2枚続けない。
 - 自分の過去の note へのリンクは、`docs/voice-sources.md` か note の記事一覧で URL を確かめてから貼る。URL を作らない。
-- 「THE SAUNA」に触れる記事には、公式サイト https://the-sauna.app/ へのテキストリンクを必ず入れる（2026-12-25、本人の希望。SEO のため）。ゲームを紹介する文の名前の部分に張る（「ボクは[サウナ経営ゲーム「THE SAUNA」](https://the-sauna.app/)を作っています。」）。カードにはしないので、カードの枚数には数えない。最後のダウンロードのお願いは App Store（https://apps.apple.com/jp/app/id6840727844）のカードのままでよい。
+- 「THE SAUNA」に触れる記事には、公式サイト（https://the-sauna.app/?utm_source=note&utm_medium=article）へのテキストリンクを必ず入れる（2026-12-25、本人の希望。SEO のため）。ゲームを紹介する文の名前の部分に張る（「ボクは[サウナ経営ゲーム「THE SAUNA」](https://the-sauna.app/?utm_source=note&utm_medium=article)を作っています。」）。カードにはしないので、カードの枚数には数えない。最後のダウンロードのお願いは App Store（https://apps.apple.com/app/apple-store/id6840727844?pt=121868571&ct=note&mt=8）のカードのままでよい。
+- THE SAUNA へのリンクは、上の2つの計測タグ付きのURLをそのまま使う（2027-01-01、本人の指定）。どの記事でも `utm_source=note`、`ct=note` などの値を変えない。過去の記事の、タグのない `https://the-sauna.app/` や `https://apps.apple.com/jp/app/id6840727844` を写さない。
 
 ### 数字と事実
 

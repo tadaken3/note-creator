@@ -11,7 +11,7 @@ url:
 
 こんにちは、[Ken.T](https://x.com/KenT_code3)です。サウナのゲームなので、**のんびり眺められるモード**が前から欲しいと思っていました。形にするきっかけはApp Storeに届いた1件のレビューです。
 
-できあがったモードは、[サウナ経営ゲーム「THE SAUNA」](https://the-sauna.app/)のバージョン1.3.0として1月1日に配信しました！このnoteでは、レビューを読んで作った2つの機能を紹介します。
+できあがったモードは、[サウナ経営ゲーム「THE SAUNA」](https://the-sauna.app/?utm_source=note&utm_medium=article)のバージョン1.3.0として1月1日に配信しました！このnoteでは、レビューを読んで作った2つの機能を紹介します。
 
 ![新しく入った「眺める・撮影」。左下は現実の日付と時刻](img/fig-watch.png)
 
@@ -66,6 +66,6 @@ THE SAUNAはサウナを開いて施設や料金を整え、「ムシュラン�
 
 よかったら、自分のサウナをのんびり眺めてみてくださいな。
 
-https://apps.apple.com/jp/app/id6840727844
+https://apps.apple.com/app/apple-store/id6840727844?pt=121868571&ct=note&mt=8
 
 それでは！
