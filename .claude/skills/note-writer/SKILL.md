@@ -73,7 +73,7 @@ Ken.T の一人称「ボク」で書き、AI が書いたという注釈は入�
 - リンクは発表元を確かめてから貼る。URL だけの行にして、カードにする。2枚続けない。
 - 自分の過去の note へのリンクは、`docs/voice-sources.md` か note の記事一覧で URL を確かめてから貼る。URL を作らない。
 - 「THE SAUNA」に触れる記事には、公式サイト（https://the-sauna.app/?utm_source=note&utm_medium=article）へのテキストリンクを必ず入れる（2026-12-25、本人の希望。SEO のため）。ゲームを紹介する文の名前の部分に張る（「ボクは[サウナ経営ゲーム「THE SAUNA」](https://the-sauna.app/?utm_source=note&utm_medium=article)を作っています。」）。カードにはしないので、カードの枚数には数えない。最後のダウンロードのお願いは App Store（https://apps.apple.com/jp/app/id6840727844?pt=121868571&ct=note&mt=8）のカードのままでよい。
-- THE SAUNA の要望や不具合は、App Store のレビューではなく、ゲームの「経営」→「その他」の「お問い合わせ」（LINE）から送ってもらうよう案内する（2027-01-01、本人の希望）。レビューで要望を募る文を書かない。
+- THE SAUNA の要望や不具合は、App Store のレビューではなく、ゲームの「経営」→「その他」の「お問い合わせ」（LINE）から送ってもらうよう案内する（2027-01-01、本人の希望）。レビューで要望を募る文を書かない。言い方は「お問い合わせからも教えていただけると嬉しいです」と「も」を付け、レビューに書いた人を責めない形にする（同じ日に本人が「も」を足した。理由は Claude の読み取り）。
 - THE SAUNA へのリンクは、上の2つの計測タグ付きのURLをそのまま使う（2027-01-01、本人の指定）。どの記事でも `utm_source=note`、`ct=note` などの値を変えない。過去の記事の、タグのない `https://the-sauna.app/` や `https://apps.apple.com/jp/app/id6840727844` を写さない。App Store は `/jp/app/id…` の形を使う。`/app/apple-store/id…` の形は note でカードにならない（2027-01-01、本人が公開ページで確認）。
 
 ### 数字と事実
