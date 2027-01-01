@@ -15,7 +15,8 @@
   削りすぎ: 記事全体で読点1つあたり --max 字を超える
 英単語は1字に数え、かぎかっこの中は引用として1かたまりで扱う。front matter は見ない。
 
-minorun-blog-skill（Copyright 2026 Minoru Onda, Apache License 2.0）の同名スクリプトをそのまま使っている。
+minorun-blog-skill（Copyright 2026 Minoru Onda, Apache License 2.0）の同名スクリプトに、
+決まった挨拶（「こんにちは、Ken.Tです。」）を数えない処理を足した。
 """
 import re
 import sys
@@ -38,6 +39,7 @@ def main(argv):
     body = open(files[0], encoding='utf-8').read()
     body = re.sub(r'\A---\n.*?\n---\n', lambda m: '\n' * m.group(0).count('\n'), body, flags=re.S)
     body = re.sub(r'(?<!!)\[([^\]]+)\]\(https?://[^)]+\)', r'\1', body)  # 文中のリンクは、読者に見える文字だけを数える
+    body = re.sub(r'^こんにちは、Ken\.Tです。', '', body, flags=re.M)  # 本人が決めた挨拶は数えない
     in_code = False
     for i, line in enumerate(body.split('\n'), 1):
         if line.lstrip().startswith('```'):
